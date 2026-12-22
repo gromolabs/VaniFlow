@@ -1,0 +1,57 @@
+{
+  "name": "VaniFlow — AI Voice Dictation",
+  "short_name": "VaniFlow",
+  "description": "Calm, instant voice-to-polished-text dictation in 18+ languages with smart filler removal, self-correction resolution, and tone modes.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF6FF",
+  "theme_color": "#5DA9FF",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Dictation",
+      "short_name": "Dictate",
+      "description": "Open VaniFlow Studio ready to record",
+      "url": "./?action=dictate",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Try Live Demo",
+      "short_name": "Demo",
+      "description": "Watch VaniFlow polish messy speech live",
+      "url": "./?action=demo",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

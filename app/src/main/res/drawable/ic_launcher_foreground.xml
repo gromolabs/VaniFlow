@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Centered cute puffy minimal white cloud within the 66dp adaptive-icon safe zone -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.88"
+        android:scaleY="0.88"
+        android:translateY="8.5">
+        <path android:pathData="M34,68 C25,68 19,62 19,54 C19,47 24,41 31,40 C34,30 43,23 54,23 C65,23 74,30 77,39 C84,40 89,46 89,53 C89,61 83,68 74,68 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="54"
+                    android:startY="23"
+                    android:endX="54"
+                    android:endY="68"
+                    android:type="linear">
+                    <item android:offset="0.0" android:color="#FFFFFF" />
+                    <item android:offset="0.72" android:color="#F0F7FF" />
+                    <item android:offset="1.0" android:color="#D2E8FF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Two cute vertical sky-blue pill eyes -->
+        <path
+            android:fillColor="#2D8CFF"
+            android:pathData="M45.5,45.5 C45.5,43.6 47.0,42 49,42 C51,42 52.5,43.6 52.5,45.5 V54.5 C52.5,56.4 51,58 49,58 C47.0,58 45.5,56.4 45.5,54.5 Z" />
+        <path
+            android:fillColor="#2D8CFF"
+            android:pathData="M56.5,45.5 C56.5,43.6 58.0,42 60,42 C62,42 63.5,43.6 63.5,45.5 V54.5 C63.5,56.4 62,58 60,58 C58.0,58 56.5,56.4 56.5,54.5 Z" />
+    </group>
+</vector>

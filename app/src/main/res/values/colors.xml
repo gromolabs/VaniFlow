@@ -1,0 +1,12 @@
+<resources>
+    <color name="sky_bg">#EEF6FF</color>
+    <color name="sky_top">#5DA9FF</color>
+    <color name="sky_mid">#9ED2FF</color>
+    <color name="sky_primary">#2F80ED</color>
+    <color name="sky_soft">#DCEEFF</color>
+    <color name="pure_white">#FFFFFF</color>
+    <color name="midnight_ink">#0D1B2A</color>
+    <color name="slate_muted">#64748B</color>
+    <color name="stop_coral">#FF6B57</color>
+    <color name="mint_live">#22C55E</color>
+</resources>

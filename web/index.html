@@ -1,0 +1,4545 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5DA9FF" id="metaThemeColor" />
+  <meta name="description" content="VaniFlow is a calm, private, mobile-first voice dictation studio that turns natural speech into crisp, polished text across 18+ languages." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaAppleStatus" />
+  <meta name="apple-mobile-web-app-title" content="VaniFlow" />
+  <title>VaniFlow — Calm Voice Dictation</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    /* ============================================================
+       VaniFlow Design Tokens — Sky Glass (Default) & Deep Azure Night
+       ============================================================ */
+    :root,
+    html[data-theme="sky"] {
+      color-scheme: light;
+      --outer-bg: linear-gradient(155deg, #D5ECFF 0%, #EDF6FF 50%, #F7FBFF 100%);
+      --app-bg: linear-gradient(180deg, #5BAEFF 0%, #98D0FF 26%, #E7F4FF 62%, #F7FBFF 100%);
+      --orb-a: rgba(255, 255, 255, 0.72);
+      --orb-b: rgba(110, 190, 255, 0.48);
+      --orb-c: rgba(173, 222, 255, 0.56);
+
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --glass-soft: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-border-subtle: rgba(46, 136, 255, 0.12);
+      --divider: rgba(13, 27, 42, 0.08);
+
+      --ink: #0D1B2A;
+      --ink-2: #3F556D;
+      --ink-3: #6D839C;
+
+      --cta-bg: #0A1428;
+      --cta-ink: #FFFFFF;
+
+      --sky-solid: #2E88FF;
+      --sky-light: #63BDFF;
+      --sky-grad: linear-gradient(135deg, #2E88FF 0%, #63BDFF 100%);
+      --sky-soft: rgba(46, 136, 255, 0.12);
+      --sky-text: #1B6FE0;
+
+      --stop-grad: linear-gradient(135deg, #FF6B57 0%, #FF8B78 100%);
+      --stop-shadow: 0 12px 28px rgba(255, 107, 87, 0.34);
+
+      --emerald: #12A150;
+      --emerald-soft: rgba(18, 161, 80, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --danger: #E04A38;
+      --danger-soft: rgba(224, 74, 56, 0.12);
+
+      --stage-idle-bg: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.94) 0%, rgba(232, 244, 255, 0.80) 56%, rgba(190, 224, 255, 0.62) 100%);
+      --stage-idle-border: rgba(255, 255, 255, 0.96);
+      --stage-idle-shadow: 0 18px 46px rgba(46, 136, 255, 0.14), 0 1px 0 rgba(255, 255, 255, 1) inset;
+
+      --stage-live-bg: radial-gradient(circle at 50% 24%, #82D3FF 0%, #3E9BFF 38%, #1C6FE6 72%, #0D47C4 100%);
+      --stage-live-shadow: 0 22px 54px rgba(13, 71, 196, 0.30), 0 1px 0 rgba(255, 255, 255, 0.48) inset;
+
+      --shadow-card: 0 12px 36px rgba(46, 136, 255, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      --shadow-pill: 0 8px 24px rgba(46, 136, 255, 0.10);
+      --shadow-sky: 0 12px 28px rgba(46, 136, 255, 0.30);
+      --shadow-dock: 0 16px 40px rgba(24, 76, 148, 0.16), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+
+      --dock-bg: rgba(255, 255, 255, 0.82);
+      --input-bg: rgba(255, 255, 255, 0.86);
+      --switch-off: rgba(13, 27, 42, 0.14);
+      --sheet-backdrop: rgba(13, 27, 42, 0.28);
+      --diff-cut-bg: rgba(255, 107, 87, 0.14);
+      --diff-cut-ink: #C23C2B;
+    }
+
+    html[data-theme="night"] {
+      color-scheme: dark;
+      --outer-bg: linear-gradient(155deg, #07101D 0%, #0C1829 52%, #11243E 100%);
+      --app-bg: linear-gradient(180deg, #0C1829 0%, #10213A 46%, #142A48 100%);
+      --orb-a: rgba(95, 182, 255, 0.22);
+      --orb-b: rgba(34, 106, 212, 0.28);
+      --orb-c: rgba(120, 202, 255, 0.16);
+
+      --glass: rgba(26, 45, 74, 0.68);
+      --glass-strong: rgba(26, 45, 74, 0.86);
+      --glass-soft: rgba(20, 36, 61, 0.56);
+      --glass-border: rgba(143, 198, 255, 0.18);
+      --glass-border-subtle: rgba(143, 198, 255, 0.12);
+      --divider: rgba(226, 240, 255, 0.10);
+
+      --ink: #F2F7FF;
+      --ink-2: #B0C7E2;
+      --ink-3: #7A97B8;
+
+      --cta-bg: #5FB6FF;
+      --cta-ink: #071426;
+
+      --sky-solid: #47A4FF;
+      --sky-light: #82CBFF;
+      --sky-grad: linear-gradient(135deg, #2D8CFF 0%, #63BFFF 100%);
+      --sky-soft: rgba(95, 182, 255, 0.16);
+      --sky-text: #85CBFF;
+
+      --stop-grad: linear-gradient(135deg, #FF6B57 0%, #FF8C78 100%);
+      --stop-shadow: 0 12px 30px rgba(255, 107, 87, 0.36);
+
+      --emerald: #3DD68C;
+      --emerald-soft: rgba(61, 214, 140, 0.14);
+      --amber: #FFB454;
+      --amber-soft: rgba(255, 180, 84, 0.14);
+      --danger: #FF7B6B;
+      --danger-soft: rgba(255, 123, 107, 0.16);
+
+      --stage-idle-bg: radial-gradient(circle at 50% 34%, rgba(44, 82, 134, 0.62) 0%, rgba(22, 42, 70, 0.78) 64%, rgba(13, 28, 48, 0.86) 100%);
+      --stage-idle-border: rgba(143, 198, 255, 0.22);
+      --stage-idle-shadow: 0 18px 46px rgba(4, 12, 28, 0.42), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+
+      --stage-live-bg: radial-gradient(circle at 50% 24%, #57BFFF 0%, #247CEB 40%, #1152C6 74%, #092C78 100%);
+      --stage-live-shadow: 0 24px 58px rgba(8, 38, 108, 0.56), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+
+      --shadow-card: 0 12px 36px rgba(3, 10, 22, 0.38), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --shadow-pill: 0 8px 24px rgba(3, 10, 22, 0.28);
+      --shadow-sky: 0 12px 30px rgba(45, 140, 255, 0.34);
+      --shadow-dock: 0 16px 42px rgba(2, 8, 20, 0.50), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+
+      --dock-bg: rgba(20, 36, 60, 0.82);
+      --input-bg: rgba(14, 28, 48, 0.72);
+      --switch-off: rgba(255, 255, 255, 0.16);
+      --sheet-backdrop: rgba(3, 9, 20, 0.58);
+      --diff-cut-bg: rgba(255, 107, 87, 0.20);
+      --diff-cut-ink: #FF9C8F;
+    }
+
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --radius-card: 28px;
+      --radius-stage: 36px;
+      --radius-pill: 9999px;
+      --dock-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--outer-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--sky-solid);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       Outer Shell (Full-bleed mobile, sleek floating frame desktop)
+       ============================================================ */
+    .viewport {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      background: var(--app-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    @media (min-width: 520px) {
+      .viewport {
+        padding: 20px;
+      }
+      .app-shell {
+        max-width: 480px;
+        height: min(92dvh, 880px);
+        border-radius: 40px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 28px 80px rgba(20, 74, 150, 0.16), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      }
+      html[data-theme="night"] .app-shell {
+        box-shadow: 0 32px 90px rgba(2, 8, 22, 0.65), 0 1px 0 rgba(160, 210, 255, 0.14) inset;
+      }
+    }
+
+    /* Soft drifting atmospheric sky orbs */
+    .bg-atmosphere {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .atm-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      will-change: transform;
+    }
+
+    .atm-orb-1 {
+      width: 280px;
+      height: 280px;
+      top: -60px;
+      right: -70px;
+      background: var(--orb-a);
+      animation: driftA 16s ease-in-out infinite alternate;
+    }
+
+    .atm-orb-2 {
+      width: 310px;
+      height: 310px;
+      top: 32%;
+      left: -120px;
+      background: var(--orb-b);
+      animation: driftB 20s ease-in-out infinite alternate;
+    }
+
+    .atm-orb-3 {
+      width: 260px;
+      height: 260px;
+      bottom: -50px;
+      right: -60px;
+      background: var(--orb-c);
+      animation: driftA 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-18px, 22px, 0) scale(1.06); }
+    }
+
+    @keyframes driftB {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(24px, -20px, 0) scale(1.08); }
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    .topbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1D7BFF 0%, #5BB5FF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(29, 123, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .glass-pill-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: var(--shadow-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glass-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .glass-pill-btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .engine-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .engine-dot.groq {
+      background: var(--sky-solid);
+    }
+
+    /* ============================================================
+       Scrollable Main Content & Views
+       ============================================================ */
+    .main-scroll {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 16px calc(var(--dock-height) + 34px + env(safe-area-inset-bottom));
+      scrollbar-width: none;
+    }
+
+    .main-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .main-scroll.studio-view-active {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--dock-height) + 26px + env(safe-area-inset-bottom));
+    }
+
+    .view {
+      display: none;
+      animation: viewFade 0.24s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    #view-studio.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       Tone Pill Strip
+       ============================================================ */
+    .tone-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      margin: 0;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .tone-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tone-pill {
+      flex: 1 0 auto;
+      height: 34px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(46, 136, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tone-pill:active {
+      transform: scale(0.95);
+    }
+
+    .tone-pill.active {
+      background: var(--sky-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* ============================================================
+       Install Prompt Banner (subtle, dismissible)
+       ============================================================ */
+    .install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-pill);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    .install-banner.show {
+      display: flex;
+    }
+
+    .install-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       Centerpiece Dreamy Sky Aura Stage
+       ============================================================ */
+    .aura-stage {
+      position: relative;
+      flex: 1;
+      min-height: 320px;
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--stage-idle-bg);
+      border: 1px solid var(--stage-idle-border);
+      box-shadow: var(--stage-idle-shadow);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      transition: background 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
+    }
+
+    .aura-stage::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.55) 0%, rgba(102, 196, 255, 0.16) 40%, transparent 68%);
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.45s ease;
+    }
+
+    .aura-stage.state-listening,
+    .aura-stage.state-processing {
+      background: var(--stage-live-bg);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: var(--stage-live-shadow);
+      color: #FFFFFF;
+    }
+
+    .aura-stage.state-listening::before,
+    .aura-stage.state-processing::before {
+      background: radial-gradient(circle at 50% 78%, rgba(162, 232, 255, 0.52) 0%, rgba(92, 184, 255, 0.24) 36%, transparent 66%);
+      animation: auraBreath 3.2s ease-in-out infinite alternate;
+    }
+
+    .aura-stage.state-done {
+      background: var(--glass-strong);
+      border-color: var(--glass-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .aura-stage.state-done::before {
+      opacity: 0.28;
+    }
+
+    @keyframes auraBreath {
+      from { transform: scale(0.96); opacity: 0.65; }
+      to { transform: scale(1.06); opacity: 1; }
+    }
+
+    .stage-panel {
+      position: relative;
+      z-index: 2;
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 24px 22px;
+      min-height: 0;
+    }
+
+    .aura-stage.state-idle .stage-idle,
+    .aura-stage.state-listening .stage-listening,
+    .aura-stage.state-processing .stage-processing,
+    .aura-stage.state-done .stage-done,
+    .aura-stage.state-error .stage-error {
+      display: flex;
+    }
+
+    /* --- Idle Panel --- */
+    .stage-idle {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .mascot-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .mascot-cloud {
+      width: 118px;
+      height: 88px;
+      animation: cloudFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(46, 136, 255, 0.20));
+    }
+
+    .mascot-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cloudBlink 4.8s ease-in-out infinite;
+    }
+
+    .mascot-shadow {
+      width: 68px;
+      height: 10px;
+      margin-top: -2px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(46, 136, 255, 0.22) 0%, transparent 72%);
+      animation: shadowFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes cloudFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes shadowFloat {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(0.82); opacity: 0.45; }
+    }
+
+    @keyframes cloudBlink {
+      0%, 44%, 48%, 94%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.10); }
+    }
+
+    .stage-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .stage-sub {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      max-width: 260px;
+    }
+
+    .stage-cta-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cta-midnight {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 24px rgba(10, 20, 40, 0.18);
+      transition: transform 0.16s ease, opacity 0.18s ease;
+    }
+
+    .cta-midnight:active {
+      transform: scale(0.96);
+    }
+
+    .cta-frosted {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-pill);
+      transition: transform 0.16s ease;
+    }
+
+    .cta-frosted:active {
+      transform: scale(0.96);
+    }
+
+    /* --- Listening Panel --- */
+    .stage-listening {
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 20px 20px 22px;
+      gap: 12px;
+    }
+
+    .live-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .live-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.55; }
+    }
+
+    .live-transcript-box {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 4px 6px;
+      scrollbar-width: none;
+    }
+
+    .live-transcript-box::-webkit-scrollbar {
+      display: none;
+    }
+
+    .live-quote {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(10, 48, 128, 0.24);
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .live-quote.placeholder {
+      color: rgba(255, 255, 255, 0.80);
+      font-weight: 500;
+      font-size: 17px;
+    }
+
+    .live-orb-wave {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glow-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #9CE4FF 42%, #3CA2FF 100%);
+      box-shadow: 0 0 28px rgba(156, 228, 255, 0.85), 0 0 56px rgba(255, 255, 255, 0.34);
+      transition: transform 0.08s ease-out;
+    }
+
+    .wave-canvas {
+      width: 100%;
+      height: 56px;
+      display: block;
+    }
+
+    /* --- Processing Panel --- */
+    .stage-processing {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .proc-cloud {
+      width: 92px;
+      height: 68px;
+      animation: cloudFloat 1.6s ease-in-out infinite;
+    }
+
+    .proc-pill {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* --- Done Panel --- */
+    .stage-done {
+      padding: 16px 18px 16px;
+      gap: 12px;
+    }
+
+    .done-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .segmented-mini {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--sky-soft);
+      border: 1px solid var(--glass-border-subtle);
+    }
+
+    .segmented-mini button {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segmented-mini button.active {
+      background: var(--sky-grad);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(46, 136, 255, 0.26);
+    }
+
+    .done-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-2);
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .mini-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .done-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 110px;
+      padding: 2px 0;
+      scrollbar-width: thin;
+    }
+
+    .done-text {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .done-text.is-code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.58;
+      background: var(--sky-soft);
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+
+    .diff-removed {
+      background: var(--diff-cut-bg);
+      color: var(--diff-cut-ink);
+      text-decoration: line-through;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+
+    .done-note {
+      font-size: 11.5px;
+      color: var(--sky-text);
+      font-weight: 500;
+    }
+
+    .done-footer {
+      border-top: 1px solid var(--divider);
+      padding-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .telemetry {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+      letter-spacing: -0.01em;
+    }
+
+    .telemetry strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .done-chip-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky-text);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sky-soft);
+      transition: transform 0.14s ease;
+    }
+
+    .done-chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* --- Error Panel --- */
+    .stage-error {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .error-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .error-msg {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 290px;
+    }
+
+    /* ============================================================
+       Bottom 3-Circle Studio Action Row
+       ============================================================ */
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 4px 0 2px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .circle-sec {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 22px rgba(46, 136, 255, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .circle-sec:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .circle-sec:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .circle-sec.success {
+      background: var(--emerald-soft);
+      border-color: rgba(18, 161, 80, 0.28);
+      color: var(--emerald);
+    }
+
+    .circle-hero-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-ring {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(255, 107, 87, 0.22);
+      opacity: 0;
+      transform: scale(0.84);
+      pointer-events: none;
+    }
+
+    .circle-hero.recording ~ .hero-ring {
+      animation: ringPulse 1.5s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0% { opacity: 0.72; transform: scale(0.88); }
+      100% { opacity: 0; transform: scale(1.26); }
+    }
+
+    .circle-hero {
+      position: relative;
+      z-index: 2;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--sky-grad);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sky), 0 2px 0 rgba(255, 255, 255, 0.35) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .circle-hero:active {
+      transform: scale(0.93);
+    }
+
+    .circle-hero.recording {
+      background: var(--stop-grad);
+      box-shadow: var(--stop-shadow), 0 2px 0 rgba(255, 255, 255, 0.32) inset;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: -0.01em;
+      user-select: none;
+    }
+
+    /* ============================================================
+       Floating Frosted Pill Bottom Dock
+       ============================================================ */
+    .dock-anchor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px calc(12px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 392px;
+      height: var(--dock-height);
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--dock-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--shadow-dock);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dock-tab {
+      height: 50px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.14s ease, box-shadow 0.22s ease;
+    }
+
+    .dock-tab:active {
+      transform: scale(0.94);
+    }
+
+    .dock-tab.active {
+      background: var(--sky-grad);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(46, 136, 255, 0.28);
+    }
+
+    /* ============================================================
+       Shared Section & Frosted Glass Card Styles
+       ============================================================ */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 2px 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .group-label {
+      margin: 16px 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .text-input,
+    .text-area,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box .text-input {
+      padding-left: 40px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .text-input:focus,
+    .text-area:focus,
+    .select-input:focus {
+      border-color: var(--sky-solid);
+      box-shadow: 0 0 0 3px var(--sky-soft);
+    }
+
+    .text-area {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 36px;
+    }
+
+    /* Half Sky-Blue / Half White Segmented Switch */
+    .seg-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-pill);
+      margin-bottom: 14px;
+    }
+
+    .seg-switch button {
+      height: 40px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .seg-switch button.active {
+      background: var(--sky-grad);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(46, 136, 255, 0.26);
+    }
+
+    /* ============================================================
+       History View
+       ============================================================ */
+    .history-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 2px 12px;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .history-util-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .link-chip.danger {
+      color: var(--danger);
+    }
+
+    .history-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .history-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .tone-tag {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--sky-soft);
+      color: var(--sky-text);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .history-text {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .history-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+      flex-wrap: wrap;
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-2);
+    }
+
+    .empty-state h3 {
+      margin: 10px 0 4px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* ============================================================
+       Library View
+       ============================================================ */
+    .lib-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .lib-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lib-key {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sky-text);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .lib-val {
+      font-size: 13.5px;
+      line-height: 1.44;
+      color: var(--ink);
+      white-space: pre;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .lib-item.disabled .lib-main-wrap {
+      opacity: 0.45;
+    }
+
+    .lib-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       Settings View
+       ============================================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .setting-list {
+      padding: 4px 16px;
+    }
+
+    .setting-row {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .setting-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .setting-desc {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ink-3);
+    }
+
+    /* Sky-Blue iOS Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-pill);
+      background: var(--switch-off);
+      transition: background 0.22s ease;
+      cursor: pointer;
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(10, 20, 40, 0.18);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--sky-grad);
+    }
+
+    .switch input:checked + .switch-track::before {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--sky-solid);
+      outline-offset: 2px;
+    }
+
+    /* Engine Radio Cards */
+    .engine-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .engine-card {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 22px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--glass-border-subtle);
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .engine-card.active {
+      border-color: var(--sky-solid);
+      background: var(--sky-soft);
+      box-shadow: 0 8px 20px rgba(46, 136, 255, 0.12);
+    }
+
+    .engine-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .engine-card-desc {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-2);
+    }
+
+    .key-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .key-field-wrap .text-input {
+      padding-right: 44px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .key-eye-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-2);
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-secondary.danger {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: transparent;
+    }
+
+    /* ============================================================
+       Bottom-Sheet Modals
+       ============================================================ */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: var(--sheet-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 82%;
+      overflow-y: auto;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px rgba(10, 28, 60, 0.24);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lang-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .lang-option {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lang-option.active {
+      background: var(--sky-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(46, 136, 255, 0.24);
+    }
+
+    .lang-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+
+    /* ============================================================
+       Toast Notification
+       ============================================================ */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: calc(94px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 10px);
+      z-index: 80;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(10, 20, 40, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="app-shell" id="appShell">
+      <!-- Drifting Atmospheric Sky Orbs -->
+      <div class="bg-atmosphere" aria-hidden="true">
+        <div class="atm-orb atm-orb-1"></div>
+        <div class="atm-orb atm-orb-2"></div>
+        <div class="atm-orb atm-orb-3"></div>
+      </div>
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="16" viewBox="0 0 44 32" fill="none">
+              <path d="M10.5 29H33.5C39 29 43 25 43 19.8C43 15.1 39.7 11.4 35.2 10.7C34.2 4.6 29 0 22.7 0C17.2 0 12.6 3.3 10.8 8.1C9.9 7.9 9 7.8 8.1 7.8C3.6 7.8 0 11.5 0 16.2C0 23.2 4.8 29 10.5 29Z" fill="#FFFFFF"/>
+              <rect x="16.2" y="13.5" width="3.2" height="6.8" rx="1.6" fill="#2D8CFF"/>
+              <rect x="25" y="13.5" width="3.2" height="6.8" rx="1.6" fill="#2D8CFF"/>
+            </svg>
+          </div>
+          <h1 class="brand-name">VaniFlow</h1>
+        </div>
+        <div class="topbar-controls">
+          <button class="glass-pill-btn" id="btnEngineChip" type="button" aria-label="Switch transcription engine">
+            <span class="engine-dot" id="engineDot"></span>
+            <span id="engineChipLabel">Local</span>
+          </button>
+          <button class="glass-pill-btn" id="btnLangChip" type="button" aria-label="Choose language">
+            <span id="langChipLabel">EN-IN</span>
+          </button>
+          <button class="glass-pill-btn icon-only" id="btnThemeToggle" type="button" aria-label="Toggle night mode">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable App Viewport -->
+      <main class="main-scroll studio-view-active" id="mainScroll">
+        <!-- ===================== STUDIO VIEW ===================== -->
+        <section class="view active" id="view-studio" aria-label="Voice dictation studio">
+          <!-- Tone Selector Strip -->
+          <nav class="tone-strip" id="toneStrip" aria-label="Tone modes"></nav>
+
+          <!-- Install Banner (appears automatically when installable) -->
+          <div class="install-banner" id="installBanner">
+            <span>Install VaniFlow to your home screen</span>
+            <div class="install-banner-actions">
+              <button class="link-chip" id="btnBannerInstall" type="button" style="background: var(--sky-grad); color: #fff; border: 0;">Install</button>
+              <button class="mini-icon-btn" id="btnBannerDismiss" type="button" aria-label="Dismiss install banner">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Centerpiece Dreamy Sky Aura Stage -->
+          <section class="aura-stage state-idle" id="auraStage" aria-live="polite">
+            <!-- Idle -->
+            <div class="stage-panel stage-idle">
+              <div class="mascot-wrap" aria-hidden="true">
+                <svg class="mascot-cloud" viewBox="0 0 160 116" fill="none">
+                  <defs>
+                    <linearGradient id="mascotBodyGrad" x1="80" y1="6" x2="80" y2="108" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="100%" stop-color="#EDF6FF"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M40 102H122C140 102 153 88.5 153 71C153 55 142 42.5 127 40C123.5 19.2 105.6 4 84 4C65.2 4 49 15.2 42.6 31.8C39.6 31 36.2 30.6 32.8 30.6C15.4 30.6 2 45.2 2 63.6C2 84.8 17.8 102 40 102Z" fill="url(#mascotBodyGrad)"/>
+                  <g class="mascot-eyes">
+                    <rect x="61" y="50" width="9.5" height="22" rx="4.75" fill="#2D8CFF"/>
+                    <rect x="92" y="50" width="9.5" height="22" rx="4.75" fill="#2D8CFF"/>
+                  </g>
+                </svg>
+                <div class="mascot-shadow"></div>
+              </div>
+              <h2 class="stage-headline">Ready when you are</h2>
+              <p class="stage-sub">Speak naturally. Fillers and second guesses fade away into clean text.</p>
+              <div class="stage-cta-row">
+                <button class="cta-midnight" id="btnTryDemo" type="button">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  Try demo
+                </button>
+                <button class="cta-frosted" id="btnIdlePaste" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  Type text
+                </button>
+              </div>
+            </div>
+
+            <!-- Listening -->
+            <div class="stage-panel stage-listening">
+              <div class="live-top-pill">
+                <span class="live-pulse-dot"></span>
+                <span id="liveModeLabel">Listening</span>
+                <span>·</span>
+                <span id="liveTimer">00:00</span>
+              </div>
+              <div class="live-transcript-box" id="liveTranscriptBox">
+                <p class="live-quote placeholder" id="liveQuote">Listening for your voice…</p>
+              </div>
+              <div class="live-orb-wave">
+                <div class="glow-orb" id="glowOrb" aria-hidden="true"></div>
+                <canvas class="wave-canvas" id="waveCanvas" aria-hidden="true"></canvas>
+              </div>
+            </div>
+
+            <!-- Processing -->
+            <div class="stage-panel stage-processing">
+              <svg class="proc-cloud" viewBox="0 0 160 116" fill="none" aria-hidden="true">
+                <path d="M40 102H122C140 102 153 88.5 153 71C153 55 142 42.5 127 40C123.5 19.2 105.6 4 84 4C65.2 4 49 15.2 42.6 31.8C39.6 31 36.2 30.6 32.8 30.6C15.4 30.6 2 45.2 2 63.6C2 84.8 17.8 102 40 102Z" fill="#FFFFFF" fill-opacity="0.96"/>
+                <rect x="61" y="54" width="9.5" height="14" rx="4.75" fill="#2D8CFF"/>
+                <rect x="92" y="54" width="9.5" height="14" rx="4.75" fill="#2D8CFF"/>
+              </svg>
+              <div class="proc-pill" id="processingLabel">Polishing your text…</div>
+            </div>
+
+            <!-- Done -->
+            <div class="stage-panel stage-done">
+              <div class="done-header">
+                <div class="segmented-mini" role="tablist" aria-label="Transcript view">
+                  <button type="button" id="btnViewPolished" class="active" role="tab" aria-selected="true">Polished</button>
+                  <button type="button" id="btnViewRaw" role="tab" aria-selected="false">Raw</button>
+                </div>
+                <div class="done-header-right">
+                  <button type="button" class="mini-icon-btn" id="btnEditResult" title="Edit text" aria-label="Edit transcript">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>
+                  <button type="button" class="mini-icon-btn" id="btnClearResult" title="Clear" aria-label="Clear result">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="done-body">
+                <p class="done-text" id="doneText"></p>
+                <div class="done-note hidden" id="doneStatusNote"></div>
+              </div>
+              <div class="done-footer">
+                <span class="telemetry" id="doneTelemetry">0 ms · 0 WPM · 0 cut</span>
+                <button class="done-chip-btn" id="btnReplayDemo" type="button">Next demo</button>
+              </div>
+            </div>
+
+            <!-- Error -->
+            <div class="stage-panel stage-error">
+              <div class="error-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+                </svg>
+              </div>
+              <h3 class="error-title" id="errorTitle">Microphone unavailable</h3>
+              <p class="error-msg" id="errorMsg">Please allow microphone access or try the live demo below.</p>
+              <div class="stage-cta-row">
+                <button class="cta-midnight" id="btnErrorDemo" type="button">Try demo</button>
+                <button class="cta-frosted" id="btnErrorDismiss" type="button">Back</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom 3-Circle Action Row -->
+          <div class="studio-controls">
+            <div class="ctrl-slot">
+              <button class="circle-sec" id="btnLeftAction" type="button" aria-label="Paste or edit text">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="iconLeftAction"></svg>
+              </button>
+              <span class="ctrl-label" id="labelLeftAction">Paste</span>
+            </div>
+
+            <div class="ctrl-slot">
+              <div class="circle-hero-wrap">
+                <button class="circle-hero" id="btnMic" type="button" aria-label="Start dictation">
+                  <svg id="iconMic" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" x2="12" y1="19" y2="22"/>
+                  </svg>
+                  <svg id="iconStop" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+                    <rect x="5" y="5" width="14" height="14" rx="3.5"/>
+                  </svg>
+                </button>
+                <div class="hero-ring" aria-hidden="true"></div>
+              </div>
+              <span class="ctrl-label" id="labelMic">Speak</span>
+            </div>
+
+            <div class="ctrl-slot">
+              <button class="circle-sec" id="btnRightAction" type="button" aria-label="Try live demo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="iconRightAction"></svg>
+              </button>
+              <span class="ctrl-label" id="labelRightAction">Demo</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== HISTORY VIEW ===================== -->
+        <section class="view" id="view-history" aria-label="Dictation history">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">History</h2>
+              <p class="section-sub">Saved privately in this browser</p>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="text-input" id="historySearch" type="search" placeholder="Search transcripts…" autocomplete="off" />
+          </div>
+
+          <div class="tone-strip" id="historyFilterStrip" aria-label="Filter history by tone"></div>
+
+          <div class="history-meta-row">
+            <span id="historyCountLabel">0 items</span>
+            <div class="history-util-btns">
+              <button class="link-chip" id="btnExportCsv" type="button">Export CSV</button>
+              <button class="link-chip danger" id="btnClearHistory" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="historyList"></div>
+        </section>
+
+        <!-- ===================== LIBRARY VIEW ===================== -->
+        <section class="view" id="view-library" aria-label="Personal dictionary and snippets">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Library</h2>
+              <p class="section-sub">Custom spellings & voice shortcuts</p>
+            </div>
+            <button class="cta-midnight" id="btnAddLibItem" type="button" style="height: 38px; padding: 0 14px; font-size: 13px;">+ Add</button>
+          </div>
+
+          <div class="seg-switch" role="tablist" aria-label="Library category">
+            <button type="button" id="tabLibDict" class="active" role="tab" aria-selected="true">Dictionary</button>
+            <button type="button" id="tabLibSnip" role="tab" aria-selected="false">Snippets</button>
+          </div>
+
+          <div id="libraryList"></div>
+        </section>
+
+        <!-- ===================== SETTINGS VIEW ===================== -->
+        <section class="view" id="view-settings" aria-label="Settings">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Settings</h2>
+              <p class="section-sub">Private, local-first voice studio</p>
+            </div>
+          </div>
+
+          <!-- 2x2 Frosted Stat Tiles -->
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-value" id="statWords">0</div>
+              <div class="stat-label">Words</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" id="statWpm">0</div>
+              <div class="stat-label">Avg WPM</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" id="statSaved">0m</div>
+              <div class="stat-label">Time Saved</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" id="statFillers">0</div>
+              <div class="stat-label">Fillers Cut</div>
+            </div>
+          </div>
+
+          <div class="group-label">Appearance</div>
+          <div class="glass-card" style="padding: 12px 16px;">
+            <div class="seg-switch" style="margin-bottom: 0;">
+              <button type="button" id="btnThemeSky" class="active">Sky Day</button>
+              <button type="button" id="btnThemeNight">Azure Night</button>
+            </div>
+          </div>
+
+          <div class="group-label">Engine</div>
+          <div class="glass-card">
+            <div class="engine-grid">
+              <button type="button" class="engine-card active" id="cardEngineLocal">
+                <div class="engine-card-title">Browser Free</div>
+                <div class="engine-card-desc">Instant streaming via Speech API + Smart Cleanup. Zero key needed.</div>
+              </button>
+              <button type="button" class="engine-card" id="cardEngineGroq">
+                <div class="engine-card-title">Groq Turbo</div>
+                <div class="engine-card-desc">Free key from console.groq.com. Whisper v3 Turbo + Llama.</div>
+              </button>
+            </div>
+
+            <div id="groqConfigWrap" class="field-stack hidden">
+              <div>
+                <label class="field-label" for="groqKeyInput">Groq API Key (saved only in this browser)</label>
+                <div class="key-field-wrap">
+                  <input class="text-input" id="groqKeyInput" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+                  <button class="key-eye-btn" id="btnToggleKey" type="button" aria-label="Show or hide API key">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="groqSttSelect">Whisper Model</label>
+                <select class="select-input" id="groqSttSelect">
+                  <option value="whisper-large-v3-turbo">Whisper v3 Turbo (Fastest)</option>
+                  <option value="whisper-large-v3">Whisper v3 (Max accuracy)</option>
+                  <option value="distil-whisper-large-v3-en">Distil Whisper EN (Light)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="groqLlmSelect">Polish Model</label>
+                <select class="select-input" id="groqLlmSelect">
+                  <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant</option>
+                  <option value="llama-3.3-70b-versatile">Llama 3.3 70B Versatile</option>
+                  <option value="gemma2-9b-it">Gemma 2 9B</option>
+                  <option value="none">Local Cleanup Only (Skip LLM)</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button class="btn-secondary" id="btnTestGroq" type="button">Test Key</button>
+                <a class="btn-secondary" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Get Free Key ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-label">Language</div>
+          <div class="glass-card" style="padding: 14px 16px;">
+            <label class="field-label" for="langSelect">Dictation Language</label>
+            <select class="select-input" id="langSelect"></select>
+          </div>
+
+          <div class="group-label">Smart Cleanup</div>
+          <div class="glass-card setting-list">
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Remove fillers</div>
+                <div class="setting-desc">Cuts um, uh, erm, hmm, basically, kind of, stutters</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkFillers" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Hinglish fillers</div>
+                <div class="setting-desc">Trims standalone pause fillers like arre &amp; matlab</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkHinglish" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Self-corrections</div>
+                <div class="setting-desc">Resolves "3 no wait 4", "actually", "I mean", "scratch that"</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkCorrections" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Spoken punctuation</div>
+                <div class="setting-desc">Turns "comma", "period", "new line", "bullet point" into symbols</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkPunct" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Auto-capitalize</div>
+                <div class="setting-desc">Capitalizes sentence starts and standalone "I"</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkCaps" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Auto-copy output</div>
+                <div class="setting-desc">Copies polished text right after dictation finishes</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkAutoCopy" /><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">Haptic feedback</div>
+                <div class="setting-desc">Gentle vibration tap on supported phones</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="chkHaptics" /><span class="switch-track"></span></span>
+            </label>
+          </div>
+
+          <div class="group-label">Install on Phone</div>
+          <div class="glass-card" id="installCard">
+            <div class="setting-title" style="margin-bottom: 4px;">Add VaniFlow to Home Screen</div>
+            <div class="setting-desc" id="installGuideText" style="margin-bottom: 12px;">
+              On iPhone Safari, tap Share → Add to Home Screen. On Android Chrome, tap Install for an app-like experience that works offline.
+            </div>
+            <button class="cta-midnight hidden" id="btnSettingsInstall" type="button" style="height: 40px; font-size: 13px;">Install App</button>
+          </div>
+
+          <div class="group-label">Data &amp; Backup</div>
+          <div class="glass-card">
+            <div class="btn-row">
+              <button class="btn-secondary" id="btnExportJson" type="button">Export JSON</button>
+              <button class="btn-secondary" id="btnImportJson" type="button">Import JSON</button>
+              <button class="btn-secondary danger" id="btnResetAll" type="button">Reset Data</button>
+              <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Floating Frosted Bottom Pill Dock -->
+      <div class="dock-anchor">
+        <nav class="dock" aria-label="Primary navigation">
+          <button type="button" class="dock-tab active" data-tab="studio" aria-label="Studio" aria-current="page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            <span>Studio</span>
+          </button>
+          <button type="button" class="dock-tab" data-tab="history" aria-label="History">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+            <span>History</span>
+          </button>
+          <button type="button" class="dock-tab" data-tab="library" aria-label="Library">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+            <span>Library</span>
+          </button>
+          <button type="button" class="dock-tab" data-tab="settings" aria-label="Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Language Picker Bottom Sheet -->
+      <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+        <div class="modal-sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="langModalTitle">Choose Language</h3>
+            <button class="mini-icon-btn" data-close="langModal" type="button" aria-label="Close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="lang-list" id="langModalList"></div>
+        </div>
+      </div>
+
+      <!-- Library Add/Edit Modal -->
+      <div class="modal-backdrop" id="libModal" role="dialog" aria-modal="true" aria-labelledby="libModalTitle">
+        <div class="modal-sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="libModalTitle">Add Dictionary Entry</h3>
+            <button class="mini-icon-btn" data-close="libModal" type="button" aria-label="Close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <form id="libForm" class="field-stack" style="margin-top: 0;">
+            <div>
+              <label class="field-label" for="libKeyInput" id="libKeyLabel">Spoken phrase</label>
+              <input class="text-input" id="libKeyInput" type="text" required placeholder="e.g. vani flow" />
+            </div>
+            <div>
+              <label class="field-label" for="libValInput" id="libValLabel">Preferred spelling</label>
+              <textarea class="text-area" id="libValInput" required placeholder="e.g. VaniFlow" style="min-height: 76px;"></textarea>
+            </div>
+            <div class="btn-row" style="justify-content: flex-end; margin-top: 4px;">
+              <button class="btn-secondary" data-close="libModal" type="button">Cancel</button>
+              <button class="cta-midnight" type="submit" style="height: 42px;">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Paste / Manual Polish Modal -->
+      <div class="modal-backdrop" id="pasteModal" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+        <div class="modal-sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="pasteModalTitle">Type or Paste to Polish</h3>
+            <button class="mini-icon-btn" data-close="pasteModal" type="button" aria-label="Close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <form id="pasteForm" class="field-stack" style="margin-top: 0;">
+            <textarea class="text-area" id="pasteTextarea" placeholder="Try: um hey Rahul I wanted to uh meet at 3 no wait 4 pm tomorrow comma thanks a lot you know" required style="min-height: 120px;"></textarea>
+            <div class="btn-row" style="justify-content: flex-end;">
+              <button class="btn-secondary" data-close="pasteModal" type="button">Cancel</button>
+              <button class="cta-midnight" type="submit" style="height: 42px;">Polish text</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Confirmation Modal -->
+      <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="modal-sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="confirmTitle">Confirm action</h3>
+            <button class="mini-icon-btn" data-close="confirmModal" type="button" aria-label="Close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p id="confirmDesc" style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--ink-2);"></p>
+          <div class="btn-row" style="justify-content: flex-end;">
+            <button class="btn-secondary" data-close="confirmModal" type="button">Cancel</button>
+            <button class="cta-midnight" id="btnConfirmOk" type="button" style="height: 42px; background: var(--stop-grad); color: #fff;">Confirm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       Constants & Reference Data (aligned with Android Models.kt)
+       ============================================================ */
+    const STORAGE_KEY = 'vaniflow_web_state_v2';
+    const BASELINE_TYPING_WPM = 40;
+    const WAVE_BARS = 24;
+
+    const TONES = [
+      {
+        id: 'natural',
+        label: 'Auto',
+        instruction: 'Rewrite cleanly with exact punctuation and capitalization. Remove all filler words (um, uh, like, you know, basically, I mean), false starts, and stutters. Resolve self-corrections (keep only the corrected statement). Preserve the speaker\'s natural phrasing, tone, and language/script.'
+      },
+      {
+        id: 'chat',
+        label: 'Chat',
+        instruction: 'Format as a natural, concise chat message suitable for WhatsApp or Slack. Remove filler words and stutters, resolve self-corrections, keep it punchy and friendly without sounding stiff or overly formal. Avoid unnecessary trailing periods on very short one-line replies.'
+      },
+      {
+        id: 'email',
+        label: 'Email',
+        instruction: 'Format as a clear, polite, well-structured email body with clean paragraph breaks. Put greetings (e.g. "Hi Name,") on their own line and sign-offs on their own line. Remove filler words, resolve self-corrections, and fix grammar strictly without inventing facts.'
+      },
+      {
+        id: 'formal',
+        label: 'Formal',
+        instruction: 'Polish into articulate, formal, executive-ready prose. Expand casual contractions (don\'t -> do not, can\'t -> cannot, I\'m -> I am), eliminate filler words and repetition, and ensure impeccable grammar and clarity without changing meaning.'
+      },
+      {
+        id: 'notes',
+        label: 'Notes',
+        instruction: 'Organize the dictation into crisp, scannable bullet points prefixed with "- " whenever there are multiple ideas, items, or steps. Remove filler words and keep every factual detail intact.'
+      },
+      {
+        id: 'code',
+        label: 'Code',
+        instruction: 'Format accurately for a software engineer writing docs, PR comments, prompts, or code notes. Preserve exact technical identifiers, CLI commands, API names, camelCase, snake_case, and inline punctuation. Do not add conversational fluff.'
+      }
+    ];
+
+    const LANGUAGES = [
+      { code: 'auto', label: 'Auto Detect', short: 'AUTO', speech: 'en-IN', whisper: '' },
+      { code: 'en-IN', label: 'English (India)', short: 'EN-IN', speech: 'en-IN', whisper: 'en' },
+      { code: 'en-US', label: 'English (US)', short: 'EN-US', speech: 'en-US', whisper: 'en' },
+      // Using en-IN for Web Speech API captures Romanized Hinglish nicely across Chrome/Safari
+      { code: 'hinglish', label: 'Hinglish (Mix)', short: 'HI+EN', speech: 'en-IN', whisper: 'hi' },
+      { code: 'hi-IN', label: 'Hindi (हिन्दी)', short: 'HI', speech: 'hi-IN', whisper: 'hi' },
+      { code: 'ta-IN', label: 'Tamil (தமிழ்)', short: 'TA', speech: 'ta-IN', whisper: 'ta' },
+      { code: 'te-IN', label: 'Telugu (తెలుగు)', short: 'TE', speech: 'te-IN', whisper: 'te' },
+      { code: 'bn-IN', label: 'Bengali (বাংলা)', short: 'BN', speech: 'bn-IN', whisper: 'bn' },
+      { code: 'mr-IN', label: 'Marathi (मराठी)', short: 'MR', speech: 'mr-IN', whisper: 'mr' },
+      { code: 'gu-IN', label: 'Gujarati (ગુજરાતી)', short: 'GU', speech: 'gu-IN', whisper: 'gu' },
+      { code: 'kn-IN', label: 'Kannada (ಕನ್ನಡ)', short: 'KN', speech: 'kn-IN', whisper: 'kn' },
+      { code: 'ml-IN', label: 'Malayalam (മലയാളം)', short: 'ML', speech: 'ml-IN', whisper: 'ml' },
+      { code: 'pa-IN', label: 'Punjabi (ਪੰਜਾਬੀ)', short: 'PA', speech: 'pa-IN', whisper: 'pa' },
+      { code: 'es-ES', label: 'Spanish', short: 'ES', speech: 'es-ES', whisper: 'es' },
+      { code: 'fr-FR', label: 'French', short: 'FR', speech: 'fr-FR', whisper: 'fr' },
+      { code: 'de-DE', label: 'German', short: 'DE', speech: 'de-DE', whisper: 'de' },
+      { code: 'ja-JP', label: 'Japanese', short: 'JA', speech: 'ja-JP', whisper: 'ja' },
+      { code: 'pt-BR', label: 'Portuguese', short: 'PT', speech: 'pt-BR', whisper: 'pt' }
+    ];
+
+    const DEMO_SCRIPTS = [
+      {
+        label: 'Meeting update',
+        tone: 'natural',
+        text: 'um so basically hey Rahul I wanted to uh ask if we can meet at 3 no wait 4 pm tomorrow comma thanks a lot you know'
+      },
+      {
+        label: 'Hinglish chat',
+        tone: 'chat',
+        text: 'arre um hi Ananya matlab kal morning standup at 10 no wait 10:30 am rakhte hain question mark'
+      },
+      {
+        label: 'Project notes',
+        tone: 'notes',
+        text: 'uh quick recap firstly finish the vani flow onboarding flow period secondly test whisper turbo latency comma and finally share the preview link with the team'
+      },
+      {
+        label: 'Code snippet',
+        tone: 'code',
+        text: 'const api underscore key triple equals process dot env dot groq underscore key semicolon new line return api underscore key'
+      }
+    ];
+
+    const DEFAULT_DICTIONARY = [
+      { id: 'd1', spoken: 'vani flow', preferred: 'VaniFlow', enabled: true },
+      { id: 'd2', spoken: 'whisper turbo', preferred: 'Whisper v3 Turbo', enabled: true },
+      { id: 'd3', spoken: 'next js', preferred: 'Next.js', enabled: true },
+      { id: 'd4', spoken: 'fast api', preferred: 'FastAPI', enabled: true },
+      { id: 'd5', spoken: 'g suite', preferred: 'Google Workspace', enabled: true }
+    ];
+
+    const DEFAULT_SNIPPETS = [
+      { id: 's1', trigger: 'my email', expansion: 'hello@example.com', enabled: true },
+      { id: 's2', trigger: 'meeting link', expansion: 'https://meet.google.com/new', enabled: true },
+      { id: 's3', trigger: 'sign off', expansion: 'Best regards,\nYour Name', enabled: true },
+      { id: 's4', trigger: 'standup note', expansion: 'Yesterday: shipped the core UI.\nToday: testing voice polish.\nBlockers: none.', enabled: true }
+    ];
+
+    function defaultSettings() {
+      return {
+        theme: 'sky',
+        engine: 'local',
+        groqApiKey: '',
+        sttModel: 'whisper-large-v3-turbo',
+        llmModel: 'llama-3.1-8b-instant',
+        activeTone: 'natural',
+        languageCode: 'en-IN',
+        removeFillers: true,
+        removeHinglishFillers: true,
+        resolveSelfCorrections: true,
+        spokenPunctuation: true,
+        autoCapitalize: true,
+        autoCopy: true,
+        haptics: true
+      };
+    }
+
+    function createSeedHistory() {
+      const now = Date.now();
+      return [
+        {
+          id: 'seed-1',
+          rawText: 'um so basically hey Rahul I wanted to uh ask if we can meet at 3 no wait 4 pm tomorrow comma thanks a lot you know',
+          polishedText: 'Hey Rahul, I wanted to ask if we can meet at 4 pm tomorrow, thanks a lot.',
+          tone: 'natural',
+          engineUsed: 'local',
+          languageCode: 'en-IN',
+          durationMs: 6800,
+          processingMs: 12,
+          wordCount: 16,
+          wpm: 141,
+          fillersRemoved: 5,
+          timestampMs: now - 1000 * 60 * 14,
+          source: 'demo'
+        },
+        {
+          id: 'seed-2',
+          rawText: 'arre um hi Ananya matlab kal morning sync at 10 no wait 10:30 am rakhte hain question mark',
+          polishedText: 'Hi Ananya, kal morning sync at 10:30 am rakhte hain?',
+          tone: 'chat',
+          engineUsed: 'local',
+          languageCode: 'hinglish',
+          durationMs: 5400,
+          processingMs: 9,
+          wordCount: 10,
+          wpm: 111,
+          fillersRemoved: 3,
+          timestampMs: now - 1000 * 60 * 92,
+          source: 'demo'
+        }
+      ];
+    }
+
+    function defaultState() {
+      return {
+        settings: defaultSettings(),
+        dictionary: structuredCloneSafe(DEFAULT_DICTIONARY),
+        snippets: structuredCloneSafe(DEFAULT_SNIPPETS),
+        history: createSeedHistory()
+      };
+    }
+
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...defaultSettings(), ...(parsed.settings || {}) },
+          dictionary: Array.isArray(parsed.dictionary) ? parsed.dictionary : structuredCloneSafe(DEFAULT_DICTIONARY),
+          snippets: Array.isArray(parsed.snippets) ? parsed.snippets : structuredCloneSafe(DEFAULT_SNIPPETS),
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors cleanly
+      }
+    }
+
+    /* ============================================================
+       Runtime State
+       ============================================================ */
+    let state = loadState();
+    let activeTab = 'studio';
+    let studioPhase = 'idle'; // idle | listening | processing | done | error
+    let studioResult = null;
+    let studioResultView = 'polished'; // polished | raw
+    let historyFilter = 'all';
+    let historyRawIds = new Set();
+    let libTab = 'dictionary'; // dictionary | snippets
+    let editingLibId = null;
+    let demoIndex = 0;
+    let demoAbort = null;
+    let deferredInstallPrompt = null;
+    let confirmCallback = null;
+    let toastTimer = null;
+
+    // Audio / Speech runtime
+    let recognition = null;
+    let mediaStream = null;
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let pcmProcessor = null;
+    let pcmBuffers = [];
+    let recordingSampleRate = 16000;
+    let isStopping = false;
+    let listeningStartMs = 0;
+    let timerInterval = null;
+    let finalTranscript = '';
+    let interimTranscript = '';
+    let waveRaf = null;
+    let waveHeights = new Array(WAVE_BARS).fill(0.14);
+    let simulatedEnergy = 0;
+
+    /* ============================================================
+       SmartTextProcessor (Mirrors Android SmartTextProcessor in JS)
+       ============================================================ */
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function makeWordRegex(phrase, flags = 'gi') {
+      const escaped = escapeRegex(phrase.trim()).replace(/\s+/g, '\\s+');
+      const hasAsciiStart = /^[A-Za-z0-9]/.test(phrase.trim());
+      const hasAsciiEnd = /[A-Za-z0-9]$/.test(phrase.trim());
+      const start = hasAsciiStart ? '\\b' : '(?:^|\\s)';
+      const end = hasAsciiEnd ? '\\b' : '(?=\\s|[.,!?;:]|$)';
+      return new RegExp(start + escaped + end, flags);
+    }
+
+    function processSmartText(rawInput, toneId, settings, dictionary, snippets) {
+      const t0 = performance.now();
+      let text = String(rawInput || '').replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
+      if (!text) {
+        return {
+          text: '',
+          fillersRemoved: 0,
+          correctionsApplied: 0,
+          snippetsExpanded: 0,
+          dictionaryHits: 0,
+          processingMs: Math.max(1, Math.round(performance.now() - t0))
+        };
+      }
+
+      let fillersRemoved = 0;
+      let correctionsApplied = 0;
+      let snippetsExpanded = 0;
+      let dictionaryHits = 0;
+      const isCode = toneId === 'code';
+
+      // 1. Expand Voice Snippets (longest trigger first)
+      const activeSnippets = (snippets || [])
+        .filter((s) => s.enabled && s.trigger && s.trigger.trim())
+        .sort((a, b) => b.trigger.length - a.trigger.length);
+      for (const snip of activeSnippets) {
+        const rx = makeWordRegex(snip.trigger, 'gi');
+        text = text.replace(rx, () => {
+          snippetsExpanded += 1;
+          return snip.expansion;
+        });
+      }
+
+      // 2. Spoken Punctuation & Formatting Commands
+      if (settings.spokenPunctuation) {
+        if (isCode) {
+          const codeMap = [
+            ['arrow function', '=>'],
+            ['fat arrow', '=>'],
+            ['triple equals', '==='],
+            ['strict equals', '==='],
+            ['not equals', '!=='],
+            ['double equals', '=='],
+            ['open brace', '{'],
+            ['close brace', '}'],
+            ['open curly', '{'],
+            ['close curly', '}'],
+            ['open bracket', '['],
+            ['close bracket', ']'],
+            ['open paren', '('],
+            ['close paren', ')'],
+            ['open parenthesis', '('],
+            ['close parenthesis', ')'],
+            ['underscore', '_'],
+            ['backtick', '`'],
+            ['forward slash', '/']
+          ];
+          for (const [phrase, sym] of codeMap) {
+            const rx = new RegExp(`\\s*\\b${escapeRegex(phrase)}\\b\\s*`, 'gi');
+            text = text.replace(rx, (m, offset, str) => {
+              if (sym === '_' || sym === '/' || sym === '`') return sym;
+              if (sym === '(' || sym === '[' || sym === '{') return sym;
+              if (sym === ')' || sym === ']' || sym === '}') return sym;
+              return ` ${sym} `;
+            });
+          }
+          // Spoken dot between identifier tokens in code mode: "req dot params dot id"
+          text = text.replace(/([A-Za-z0-9_]+)\s+\bdot\b\s+([A-Za-z0-9_]+)/gi, '$1.$2');
+          text = text.replace(/([A-Za-z0-9_]+)\s+\bdot\b\s+([A-Za-z0-9_]+)/gi, '$1.$2');
+        }
+
+        text = text.replace(/\bnew paragraph\b/gi, '\n\n');
+        text = text.replace(/\b(new line|next line)\b/gi, '\n');
+        text = text.replace(/\b(bullet point|dash point)\b/gi, '\n- ');
+        text = text.replace(/\bquestion mark\b/gi, '?');
+        text = text.replace(/\bexclamation (mark|point)\b/gi, '!');
+        text = text.replace(/\b(ellipsis|dot dot dot)\b/gi, '...');
+        text = text.replace(/\bfull stop\b/gi, '.');
+        // Avoid replacing noun uses like "grace period", "time period", "notice period"
+        text = text.replace(
+          /(?<!\b(?:time|grace|billing|trial|notice|probation|waiting|same|that|this|short|long|brief)\s)\bperiod\b/gi,
+          '.'
+        );
+        text = text.replace(/\bcomma\b/gi, ',');
+        text = text.replace(/\bsemicolon\b/gi, ';');
+        text = text.replace(/\bcolon\b/gi, ':');
+        text = text.replace(/\bopen quote\b/gi, '"');
+        text = text.replace(/\bclose quote\b/gi, '"');
+      }
+
+      // 3. Remove hesitation fillers BEFORE resolving self-corrections (so "uh" inside corrections doesn't block matching)
+      if (settings.removeFillers) {
+        // Multi-word filler pauses
+        const multiFillers = ['you know', 'sort of', 'kind of', 'i mean,'];
+        for (const mf of multiFillers) {
+          const rx = new RegExp(`(?:,\\s*)?\\b${escapeRegex(mf)}\\b(?:\\s*,)?`, 'gi');
+          text = text.replace(rx, () => {
+            fillersRemoved += 1;
+            return ' ';
+          });
+        }
+        // Single-word pure hesitation sounds
+        const vocalFillers = ['umm+', 'um', 'uhh+', 'uh', 'erm+', 'er', 'ahh+', 'hmm+', 'mmm+'];
+        const vocalRx = new RegExp(`(?:^|\\s|,)(${vocalFillers.join('|')})(?=\\s|,|[.!?]|$)`, 'gi');
+        text = text.replace(vocalRx, (full) => {
+          fillersRemoved += 1;
+          return full.startsWith(',') ? ',' : ' ';
+        });
+      }
+
+      // 4. Hinglish pause fillers
+      if (settings.removeHinglishFillers && !isCode) {
+        const hinglishRx = /(?:^|\s|,)(arre|arey|arry|matlab|अरे|मतलब|हम्म|उम)(?=\s|,|[.!?]|$)/gi;
+        text = text.replace(hinglishRx, (full) => {
+          fillersRemoved += 1;
+          return full.startsWith(',') ? ',' : ' ';
+        });
+      }
+
+      // 5. Resolve Self-Corrections
+      if (settings.resolveSelfCorrections && !isCode) {
+        // "scratch that" / "forget that" / "never mind" drops preceding clause
+        const scratchRx = /([^.!?\n]*?)\b(?:scratch that|forget that|never mind)\b[,.!]?\s*/gi;
+        text = text.replace(scratchRx, () => {
+          correctionsApplied += 1;
+          return '';
+        });
+
+        // Numeric/time corrections: "3 no wait 4", "10 no wait 10:30", "Tuesday wait no Wednesday"
+        text = text.replace(
+          /\b(\d{1,2}(?::\d{2})?)\s+(?:no\s+wait|wait\s+no|no|sorry\s+i\s+mean|i\s+mean|actually)\s+(\d{1,2}(?::\d{2})?)\b/gi,
+          (_, _old, next) => {
+            correctionsApplied += 1;
+            return next;
+          }
+        );
+
+        // Day/single-word replacements: "Monday no wait Tuesday", "Rahul actually Priya"
+        text = text.replace(
+          /\b([A-Za-z]+)\s+(?:no\s+wait|wait\s+no|sorry\s+i\s+mean|i\s+mean|actually)\s+([A-Za-z0-9:]+)\b/gi,
+          (match, prev, next) => {
+            // Avoid collapsing valid sentence connectors like "it actually works"
+            if (/^(i|we|they|he|she|it|that|this|is|was|are|were|to|do|have|has|can|will|would|could|should)$/i.test(prev) && /actually/i.test(match)) {
+              return match;
+            }
+            correctionsApplied += 1;
+            return next;
+          }
+        );
+      }
+
+      // 6. More English discourse fillers & stutters
+      if (settings.removeFillers && !isCode) {
+        // "basically" / "literally" pause usage
+        text = text.replace(/(?:,\s*)?\bbasically\b(?:\s*,)?/gi, () => {
+          fillersRemoved += 1;
+          return ' ';
+        });
+
+        // Leading "so" before greeting or sentence filler ("so hey Rahul" -> "hey Rahul")
+        text = text.replace(/^\s*so,?\s+(?=(?:hey|hi|hello|dear|good\s+(?:morning|afternoon|evening))\b)/i, () => {
+          fillersRemoved += 1;
+          return '';
+        });
+
+        // Leading "like" or pause ", like,"
+        text = text.replace(/,\s*like\s*,/gi, () => {
+          fillersRemoved += 1;
+          return ',';
+        });
+
+        // Immediate word stutters ("I I", "the the", "we we") while preserving expressive pairs
+        const keepDoubles = new Set(['ha', 'bye', 'very', 'really', 'no', 'yes', 'so', 'go', 'well', 'bahut', 'dheere', 'thoda']);
+        text = text.replace(/\b([A-Za-z]+)\s+\1\b/gi, (m, word) => {
+          if (keepDoubles.has(word.toLowerCase())) return m;
+          fillersRemoved += 1;
+          return word;
+        });
+      }
+
+      // 7. Personal Dictionary replacements (longest spoken phrase first)
+      const activeDict = (dictionary || [])
+        .filter((d) => d.enabled && d.spoken && d.spoken.trim())
+        .sort((a, b) => b.spoken.length - a.spoken.length);
+      for (const entry of activeDict) {
+        const rx = makeWordRegex(entry.spoken, 'gi');
+        text = text.replace(rx, () => {
+          dictionaryHits += 1;
+          return entry.preferred;
+        });
+      }
+
+      // 8. Normalize spacing & punctuation
+      text = text
+        .replace(/[ \t]+/g, ' ')
+        .replace(/ *\n */g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .replace(/\s+([,.!?;:])/g, '$1')
+        .replace(/,+/g, ',')
+        .replace(/,\s*\./g, '.')
+        .replace(/([.!?;:])\s*,/g, '$1')
+        .replace(/([;!?])(?=[A-Za-z0-9])/g, '$1 ')
+        .replace(/,(?=[A-Za-z])|(?<!\d),(?=\d)/g, ', ')
+        .replace(/:(?=[A-Za-z])|(?<!\d):(?=\d)/g, ': ')
+        .replace(/^\s*[,;:.]+\s*/gm, '')
+        .replace(/[ \t]+/g, ' ')
+        .trim();
+
+      if (!isCode) {
+        // Gentle comma after greeting name: "hey Rahul I" -> "hey Rahul, I"
+        text = text.replace(
+          /^(hey|hi|hello|dear)\s+([A-Z]?[a-z]{2,})(?!\s*[,!.:])(\s+(?=[A-Za-z]))/i,
+          '$1 $2,$3'
+        );
+      }
+
+      // 9. Apply Tone Mode Formatting
+      if (toneId === 'formal') {
+        const expansions = [
+          ["\\bdon't\\b", 'do not'],
+          ["\\bcan't\\b", 'cannot'],
+          ["\\bwon't\\b", 'will not'],
+          ["\\bI'm\\b", 'I am'],
+          ["\\bi'm\\b", 'I am'],
+          ["\\bwe're\\b", 'we are'],
+          ["\\bthey're\\b", 'they are'],
+          ["\\byou're\\b", 'you are'],
+          ["\\bisn't\\b", 'is not'],
+          ["\\baren't\\b", 'are not'],
+          ["\\bwasn't\\b", 'was not'],
+          ["\\bweren't\\b", 'were not'],
+          ["\\bdidn't\\b", 'did not'],
+          ["\\bdoesn't\\b", 'does not'],
+          ["\\bhaven't\\b", 'have not'],
+          ["\\bhasn't\\b", 'has not'],
+          ["\\bwouldn't\\b", 'would not'],
+          ["\\bcouldn't\\b", 'could not'],
+          ["\\bshouldn't\\b", 'should not'],
+          ["\\bit's\\b", 'it is'],
+          ["\\bthat's\\b", 'that is'],
+          ["\\bI'll\\b", 'I will'],
+          ["\\bwe'll\\b", 'we will'],
+          ["\\bI've\\b", 'I have'],
+          ["\\bwe've\\b", 'we have'],
+          ["\\blet's\\b", 'let us'],
+          ["\\bgonna\\b", 'going to'],
+          ["\\bwanna\\b", 'want to'],
+          ["\\bgotta\\b", 'have to'],
+          ['^hey\\b', 'Hello'],
+          ['\\bthanks a lot\\b', 'thank you very much']
+        ];
+        for (const [pat, rep] of expansions) {
+          text = text.replace(new RegExp(pat, 'gi'), rep);
+        }
+        text = text.replace(/,\s*thank you very much([.!?]?)$/i, '. Thank you very much.');
+      } else if (toneId === 'email') {
+        // Put greeting on its own line + blank line
+        text = text.replace(
+          /^((?:Hi|Hey|Hello|Dear)\s+[A-Za-z][A-Za-z .'-]{0,28},)\s+/i,
+          '$1\n\n'
+        );
+        // Put sign-off on its own paragraph, ensuring clean terminal period on body
+        text = text.replace(
+          /([A-Za-z0-9])\s*,?\s+\b(thanks a lot|thank you very much|thanks|thank you|best regards|warm regards|regards|cheers|sincerely)[.,!]?\s*$/i,
+          (_m, endCh, sign) => `${endCh}.\n\n${capFirst(sign.trim())},`
+        );
+      } else if (toneId === 'notes') {
+        let lines = [];
+        if (text.includes('\n')) {
+          lines = text.split('\n');
+        } else {
+          const splitText = text
+            .replace(/\s+\b(firstly|secondly|thirdly|next|finally|also|and finally|and then)\b,?\s+/gi, '\n')
+            .replace(/;\s+/g, '\n')
+            .replace(/([.!?])\s+/g, '$1\n');
+          lines = splitText.split('\n');
+        }
+        const cleaned = lines
+          .map((l) => l.replace(/^[-•*]\s*/, '').replace(/^(?:quick recap|notes|recap)[:,\s]*/i, '').trim())
+          .filter(Boolean)
+          .map((l) => {
+            const c = settings.autoCapitalize ? capFirst(l) : l;
+            return `- ${c.replace(/[.,;]+$/, '')}`;
+          });
+        if (cleaned.length > 0) {
+          text = cleaned.join('\n');
+        }
+      }
+
+      // 10. Auto-Capitalize
+      if (settings.autoCapitalize && !isCode) {
+        text = text.replace(/\bi\b/g, 'I');
+        text = text.replace(/\bi'(m|ll|ve|d)\b/gi, (_, s) => `I'${s.toLowerCase()}`);
+        text = text.replace(/(^|[.!?]\s+|\n+|- )([a-z])/g, (_, pre, ch) => pre + ch.toUpperCase());
+      }
+
+      // 11. Terminal punctuation polish
+      if (!isCode && toneId !== 'notes' && text.length > 0) {
+        const words = countWords(text);
+        const endsWithPunct = /[.!?,:;]$/.test(text);
+        if (toneId === 'chat') {
+          if (words <= 9 && !text.includes('\n') && text.endsWith('.')) {
+            text = text.slice(0, -1);
+          }
+        } else if (toneId === 'email') {
+          if (!endsWithPunct) text += '.';
+        } else if (!endsWithPunct && words >= 4) {
+          text += '.';
+        }
+      }
+
+      // Clean any accidental space before newlines
+      text = text.replace(/[ \t]+\n/g, '\n').trim();
+
+      return {
+        text,
+        fillersRemoved,
+        correctionsApplied,
+        snippetsExpanded,
+        dictionaryHits,
+        processingMs: Math.max(1, Math.round(performance.now() - t0))
+      };
+    }
+
+    function capFirst(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+    }
+
+    function countWords(str) {
+      const m = String(str || '').trim().match(/\S+/g);
+      return m ? m.length : 0;
+    }
+
+    function buildRawDiffHtml(rawText, settings) {
+      const safe = String(rawText || '');
+      if (!safe) return '';
+      const fillerTokens = [];
+      if (settings.removeFillers) {
+        fillerTokens.push('um+', 'uh+', 'erm+', 'er', 'hmm+', 'mmm+', 'basically', 'you\\s+know', 'sort\\s+of', 'kind\\s+of');
+      }
+      if (settings.removeHinglishFillers) {
+        fillerTokens.push('arre', 'arey', 'arry', 'matlab', 'अरे', 'मतलब');
+      }
+      const correctionParts = settings.resolveSelfCorrections
+        ? ['\\d{1,2}(?::\\d{2})?\\s+(?:no\\s+wait|wait\\s+no|actually|i\\s+mean)', 'no\\s+wait', 'wait\\s+no', 'scratch\\s+that', 'never\\s+mind', 'sorry\\s+i\\s+mean']
+        : [];
+      const punctParts = settings.spokenPunctuation
+        ? ['question\\s+mark', 'exclamation\\s+(?:mark|point)', 'full\\s+stop', 'new\\s+paragraph', 'new\\s+line', 'bullet\\s+point', 'comma', 'semicolon', 'colon']
+        : [];
+
+      const all = [...correctionParts, ...punctParts, ...fillerTokens];
+      if (all.length === 0) return escapeHtml(safe);
+      const rx = new RegExp(`(${all.join('|')})`, 'gi');
+      let lastIndex = 0;
+      let out = '';
+      for (const match of safe.matchAll(rx)) {
+        const idx = match.index ?? 0;
+        const word = match[0];
+        const before = idx > 0 ? safe[idx - 1] : ' ';
+        const after = idx + word.length < safe.length ? safe[idx + word.length] : ' ';
+        const isAsciiWord = /^[A-Za-z0-9]/.test(word) && /[A-Za-z0-9]$/.test(word);
+        if (isAsciiWord && (/[A-Za-z0-9]/.test(before) || /[A-Za-z0-9]/.test(after))) {
+          continue;
+        }
+        out += escapeHtml(safe.slice(lastIndex, idx));
+        out += `<span class="diff-removed">${escapeHtml(word)}</span>`;
+        lastIndex = idx + word.length;
+      }
+      out += escapeHtml(safe.slice(lastIndex));
+      return out;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ============================================================
+       DOM Helpers
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+
+    function haptic(ms = 12) {
+      if (state.settings.haptics && navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch {}
+      }
+    }
+
+    function showToast(msg, duration = 2200) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+    }
+
+    function formatTimer(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function formatRelTime(ts) {
+      const diff = Math.max(0, Date.now() - ts);
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function getToneObj(id) {
+      return TONES.find((t) => t.id === id) || TONES[0];
+    }
+
+    function getLangObj(code) {
+      return LANGUAGES.find((l) => l.code === code) || LANGUAGES[1];
+    }
+
+    async function copyToClipboard(text) {
+      if (!text) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    async function shareText(text) {
+      if (!text) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'VaniFlow', text });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const ok = await copyToClipboard(text);
+      showToast(ok ? 'Copied to share' : 'Copy failed');
+    }
+
+    /* ============================================================
+       Theme & Topbar Rendering
+       ============================================================ */
+    function applyTheme(theme) {
+      const resolved = theme === 'night' ? 'night' : 'sky';
+      state.settings.theme = resolved;
+      document.documentElement.setAttribute('data-theme', resolved);
+      $('metaThemeColor').setAttribute('content', resolved === 'night' ? '#0C1829' : '#5DA9FF');
+      $('metaAppleStatus').setAttribute('content', resolved === 'night' ? 'black-translucent' : 'default');
+      $('iconSun').classList.toggle('hidden', resolved !== 'night');
+      $('iconMoon').classList.toggle('hidden', resolved === 'night');
+      $('btnThemeSky').classList.toggle('active', resolved === 'sky');
+      $('btnThemeNight').classList.toggle('active', resolved === 'night');
+    }
+
+    function renderTopbar() {
+      const isGroq = state.settings.engine === 'groq';
+      $('engineDot').classList.toggle('groq', isGroq);
+      $('engineChipLabel').textContent = isGroq ? 'Groq' : 'Local';
+      $('langChipLabel').textContent = getLangObj(state.settings.languageCode).short;
+    }
+
+    function renderToneStrip() {
+      const strip = $('toneStrip');
+      strip.innerHTML = '';
+      for (const tone of TONES) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tone-pill' + (state.settings.activeTone === tone.id ? ' active' : '');
+        btn.textContent = tone.label;
+        btn.addEventListener('click', () => selectTone(tone.id));
+        strip.appendChild(btn);
+      }
+    }
+
+    function selectTone(toneId) {
+      haptic(8);
+      state.settings.activeTone = toneId;
+      saveState();
+      renderToneStrip();
+
+      // Instant live re-polish when a dictation result is on stage
+      if (studioPhase === 'done' && studioResult && studioResult.rawText) {
+        const res = processSmartText(
+          studioResult.rawText,
+          toneId,
+          state.settings,
+          state.dictionary,
+          state.snippets
+        );
+        studioResult = {
+          ...studioResult,
+          polishedText: res.text,
+          tone: toneId,
+          processingMs: res.processingMs,
+          fillersRemoved: res.fillersRemoved,
+          wordCount: countWords(res.text),
+          statusNote: `Re-polished in ${getToneObj(toneId).label}`
+        };
+        const idx = state.history.findIndex((h) => h.id === studioResult.id);
+        if (idx !== -1) {
+          state.history[idx] = { ...studioResult };
+          saveState();
+        }
+        renderStudio();
+        showToast(`${getToneObj(toneId).label} tone applied`);
+      }
+    }
+
+    /* ============================================================
+       Studio Rendering & 3-Circle Action Row
+       ============================================================ */
+    const ICONS = {
+      paste: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+      copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      check: '<path d="M20 6 9 17l-5-5"/>',
+      cancel: '<path d="M18 6 6 18M6 6l12 12"/>',
+      demo: '<path d="M8 5v14l11-7z"/>',
+      share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>'
+    };
+
+    function renderStudio() {
+      const stage = $('auraStage');
+      stage.className = `aura-stage state-${studioPhase}`;
+
+      const hero = $('btnMic');
+      const isRec = studioPhase === 'listening';
+      hero.classList.toggle('recording', isRec);
+      hero.setAttribute('aria-label', isRec ? 'Stop dictation' : 'Start dictation');
+      $('iconMic').classList.toggle('hidden', isRec);
+      $('iconStop').classList.toggle('hidden', !isRec);
+      $('labelMic').textContent = isRec ? 'Stop' : (studioPhase === 'done' ? 'Again' : 'Speak');
+
+      const leftBtn = $('btnLeftAction');
+      const rightBtn = $('btnRightAction');
+      leftBtn.classList.remove('success');
+      leftBtn.disabled = studioPhase === 'processing';
+      rightBtn.disabled = studioPhase === 'listening' || studioPhase === 'processing';
+
+      if (studioPhase === 'done' && studioResult) {
+        $('iconLeftAction').innerHTML = ICONS.copy;
+        $('labelLeftAction').textContent = 'Copy';
+        leftBtn.setAttribute('aria-label', 'Copy polished text');
+        $('iconRightAction').innerHTML = ICONS.share;
+        $('labelRightAction').textContent = 'Share';
+        rightBtn.setAttribute('aria-label', 'Share polished text');
+
+        const isRaw = studioResultView === 'raw';
+        $('btnViewPolished').classList.toggle('active', !isRaw);
+        $('btnViewPolished').setAttribute('aria-selected', String(!isRaw));
+        $('btnViewRaw').classList.toggle('active', isRaw);
+        $('btnViewRaw').setAttribute('aria-selected', String(isRaw));
+
+        const textEl = $('doneText');
+        textEl.classList.toggle('is-code', !isRaw && studioResult.tone === 'code');
+        if (isRaw) {
+          textEl.innerHTML = buildRawDiffHtml(studioResult.rawText, state.settings);
+        } else {
+          textEl.textContent = studioResult.polishedText;
+        }
+
+        const noteEl = $('doneStatusNote');
+        if (studioResult.statusNote) {
+          noteEl.textContent = studioResult.statusNote;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+
+        $('doneTelemetry').innerHTML =
+          `<strong>${studioResult.processingMs} ms</strong> · <strong>${studioResult.wpm} WPM</strong> · ${studioResult.fillersRemoved} cut`;
+      } else if (studioPhase === 'listening') {
+        $('iconLeftAction').innerHTML = ICONS.cancel;
+        $('labelLeftAction').textContent = 'Cancel';
+        leftBtn.setAttribute('aria-label', 'Cancel recording');
+        $('iconRightAction').innerHTML = ICONS.demo;
+        $('labelRightAction').textContent = 'Demo';
+        rightBtn.setAttribute('aria-label', 'Demo unavailable while recording');
+      } else {
+        $('iconLeftAction').innerHTML = ICONS.paste;
+        $('labelLeftAction').textContent = 'Paste';
+        leftBtn.setAttribute('aria-label', 'Type or paste text to polish');
+        $('iconRightAction').innerHTML = ICONS.demo;
+        $('labelRightAction').textContent = 'Demo';
+        rightBtn.setAttribute('aria-label', 'Try live demo');
+      }
+    }
+
+    function setErrorStage(title, message) {
+      cleanupAudio();
+      studioPhase = 'error';
+      $('errorTitle').textContent = title;
+      $('errorMsg').textContent = message;
+      renderStudio();
+    }
+
+    /* ============================================================
+       60fps 24-Bar White Waveform Canvas & Breathing Orb
+       ============================================================ */
+    function startWaveLoop(mode = 'mic') {
+      stopWaveLoop();
+      const canvas = $('waveCanvas');
+      const orb = $('glowOrb');
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 280;
+        const h = canvas.clientHeight || 56;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        return { w, h, dpr };
+      };
+
+      const renderFrame = (ts) => {
+        if (studioPhase !== 'listening') return;
+        const { w, h, dpr } = resize();
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        let energy = 0.08;
+        if (mode === 'mic' && analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          const step = Math.max(1, Math.floor((freqData.length * 0.65) / WAVE_BARS));
+          for (let i = 0; i < WAVE_BARS; i++) {
+            const val = freqData[Math.min(freqData.length - 1, i * step + 1)] / 255;
+            const shaped = Math.min(1, 0.10 + Math.pow(val, 0.85) * 0.96);
+            waveHeights[i] = waveHeights[i] * 0.68 + shaped * 0.32;
+            sum += val;
+          }
+          energy = sum / WAVE_BARS;
+        } else {
+          // Demo / fallback smooth speech envelope
+          const base = simulatedEnergy;
+          simulatedEnergy *= 0.94;
+          for (let i = 0; i < WAVE_BARS; i++) {
+            const center = 1 - Math.abs(i - (WAVE_BARS - 1) / 2) / (WAVE_BARS / 2);
+            const ripple = 0.5 + 0.5 * Math.sin(ts * 0.0085 + i * 0.55);
+            const ripple2 = 0.5 + 0.5 * Math.cos(ts * 0.0052 - i * 0.35);
+            const target = Math.min(1, 0.12 + (base * 0.78 * center + ripple * 0.16 + ripple2 * 0.12) * (0.55 + center * 0.55));
+            waveHeights[i] = waveHeights[i] * 0.70 + target * 0.30;
+          }
+          energy = Math.min(1, base * 0.85 + 0.12);
+        }
+
+        // Glow orb pulse synced to live energy
+        if (orb) {
+          const s = 0.94 + energy * 0.58;
+          orb.style.transform = `scale(${s.toFixed(3)})`;
+        }
+
+        // Draw 24 crisp white rounded capsule bars
+        const gap = Math.min(6, Math.max(3, (w - 40) / (WAVE_BARS * 2.2)));
+        const barW = Math.min(4.5, Math.max(3, (w - gap * (WAVE_BARS - 1)) / WAVE_BARS));
+        const totalW = WAVE_BARS * barW + (WAVE_BARS - 1) * gap;
+        const startX = (w - totalW) / 2;
+
+        for (let i = 0; i < WAVE_BARS; i++) {
+          const amp = waveHeights[i];
+          const barH = Math.max(5, amp * (h - 6));
+          const x = startX + i * (barW + gap);
+          const y = (h - barH) / 2;
+          const alpha = 0.52 + amp * 0.48;
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(x, y, barW, barH, barW / 2);
+          } else {
+            ctx.rect(x, y, barW, barH);
+          }
+          ctx.fill();
+        }
+
+        ctx.restore();
+        waveRaf = requestAnimationFrame(renderFrame);
+      };
+
+      waveRaf = requestAnimationFrame(renderFrame);
+    }
+
+    function stopWaveLoop() {
+      if (waveRaf) {
+        cancelAnimationFrame(waveRaf);
+        waveRaf = null;
+      }
+      waveHeights.fill(0.14);
+      const orb = $('glowOrb');
+      if (orb) orb.style.transform = 'scale(1)';
+    }
+
+    /* ============================================================
+       Live Audio & Transcription (Browser Free + Groq Turbo Free)
+       ============================================================ */
+    function startTimer() {
+      stopTimer();
+      listeningStartMs = Date.now();
+      $('liveTimer').textContent = '00:00';
+      timerInterval = setInterval(() => {
+        $('liveTimer').textContent = formatTimer(Date.now() - listeningStartMs);
+      }, 250);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function cleanupAudio() {
+      stopWaveLoop();
+      stopTimer();
+      isStopping = true;
+      if (recognition) {
+        try { recognition.onend = null; recognition.stop(); } catch {}
+        recognition = null;
+      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try { mediaRecorder.stop(); } catch {}
+      }
+      mediaRecorder = null;
+      if (pcmProcessor) {
+        try { pcmProcessor.disconnect(); } catch {}
+        pcmProcessor = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      if (audioCtx) {
+        try { audioCtx.close(); } catch {}
+        audioCtx = null;
+      }
+      analyser = null;
+      freqData = null;
+      isStopping = false;
+    }
+
+    async function attachAnalyser(stream) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume().catch(() => {});
+      }
+      const source = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.72;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      source.connect(analyser);
+    }
+
+    function updateLiveQuote(text, isPlaceholder = false) {
+      const el = $('liveQuote');
+      el.classList.toggle('placeholder', isPlaceholder);
+      el.textContent = text ? (isPlaceholder ? text : `“${text}”`) : 'Listening for your voice…';
+      const box = $('liveTranscriptBox');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function startDictation() {
+      if (demoAbort) {
+        demoAbort();
+        demoAbort = null;
+      }
+      haptic(14);
+      const useGroq = state.settings.engine === 'groq' && state.settings.groqApiKey.trim().length > 8;
+      if (useGroq) {
+        await startGroqRecording();
+      } else {
+        if (state.settings.engine === 'groq' && !state.settings.groqApiKey.trim()) {
+          showToast('Add your Groq key in Settings — using Local Free');
+        }
+        await startBrowserDictation();
+      }
+    }
+
+    async function startBrowserDictation() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        setErrorStage(
+          'Browser speech not available',
+          'This browser does not include live Speech Recognition. Add a free Groq key in Settings, paste text, or run the live demo.'
+        );
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        await attachAnalyser(mediaStream);
+      } catch (err) {
+        // Still allow SpeechRecognition if mic preview stream failed? Usually permission denied means both fail.
+        if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+          setErrorStage(
+            'Microphone blocked',
+            'Allow microphone access in your browser settings to dictate live, or tap Try demo to preview VaniFlow.'
+          );
+          return;
+        }
+      }
+
+      finalTranscript = '';
+      interimTranscript = '';
+      isStopping = false;
+      studioPhase = 'listening';
+      $('liveModeLabel').textContent = 'Listening';
+      updateLiveQuote('Listening for your voice…', true);
+      renderStudio();
+      startTimer();
+      startWaveLoop(analyser ? 'mic' : 'sim');
+
+      const lang = getLangObj(state.settings.languageCode);
+      const launchSR = () => {
+        const rec = new SR();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = lang.speech;
+        rec.maxAlternatives = 1;
+
+        rec.onresult = (event) => {
+          let newInterim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const chunk = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript = (finalTranscript + ' ' + chunk).replace(/\s+/g, ' ').trim();
+            } else {
+              newInterim += chunk;
+            }
+          }
+          interimTranscript = newInterim.trim();
+          const combined = (finalTranscript + ' ' + interimTranscript).trim();
+          if (combined) {
+            updateLiveQuote(combined, false);
+            simulatedEnergy = 0.85;
+          }
+        };
+
+        rec.onerror = (event) => {
+          if (event.error === 'no-speech' || event.error === 'aborted') return;
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            setErrorStage('Microphone permission needed', 'Please allow microphone access to start voice dictation.');
+          } else {
+            showToast(`Mic note: ${event.error}`);
+          }
+        };
+
+        rec.onend = () => {
+          if (studioPhase === 'listening' && !isStopping) {
+            // Auto-restart across brief silence pauses on mobile Safari/Chrome
+            try { rec.start(); } catch {}
+          }
+        };
+
+        recognition = rec;
+        try {
+          rec.start();
+        } catch {
+          setErrorStage('Could not start mic', 'Please tap Speak again or try the live demo.');
+        }
+      };
+
+      launchSR();
+    }
+
+    function stopBrowserDictation() {
+      const durationMs = Math.max(800, Date.now() - listeningStartMs);
+      const raw = (finalTranscript + ' ' + interimTranscript).replace(/\s+/g, ' ').trim();
+      cleanupAudio();
+
+      if (!raw) {
+        studioPhase = 'idle';
+        renderStudio();
+        showToast('No speech heard — try again');
+        return;
+      }
+
+      finalizeLocalResult(raw, durationMs, 'local', 'studio', null);
+    }
+
+    async function startGroqRecording() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch {
+        setErrorStage('Microphone blocked', 'Allow microphone access to record with Groq Whisper Turbo.');
+        return;
+      }
+
+      await attachAnalyser(mediaStream);
+      recordedChunks = [];
+      pcmBuffers = [];
+      isStopping = false;
+      studioPhase = 'listening';
+      $('liveModeLabel').textContent = 'Groq Turbo';
+      updateLiveQuote('Speak naturally — Whisper v3 Turbo is recording…', true);
+      renderStudio();
+      startTimer();
+      startWaveLoop(analyser ? 'mic' : 'sim');
+
+      // Prefer MediaRecorder; fall back cleanly to PCM WAV encoding for older iOS WebViews
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      let mime = '';
+      if (window.MediaRecorder) {
+        mime = candidates.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+        try {
+          mediaRecorder = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+          };
+          mediaRecorder.start(250);
+          return;
+        } catch {
+          mediaRecorder = null;
+        }
+      }
+
+      // PCM -> WAV fallback
+      if (audioCtx) {
+        recordingSampleRate = audioCtx.sampleRate || 16000;
+        const src = audioCtx.createMediaStreamSource(mediaStream);
+        pcmProcessor = audioCtx.createScriptProcessor(4096, 1, 1);
+        pcmProcessor.onaudioprocess = (ev) => {
+          pcmBuffers.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+        };
+        src.connect(pcmProcessor);
+        pcmProcessor.connect(audioCtx.destination);
+      }
+    }
+
+    function encodeWav(chunks, sampleRate) {
+      let totalLen = 0;
+      for (const c of chunks) totalLen += c.length;
+      const merged = new Float32Array(totalLen);
+      let off = 0;
+      for (const c of chunks) {
+        merged.set(c, off);
+        off += c.length;
+      }
+      const buffer = new ArrayBuffer(44 + merged.length * 2);
+      const view = new DataView(buffer);
+      const writeStr = (pos, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(pos + i, s.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + merged.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, merged.length * 2, true);
+      let p = 44;
+      for (let i = 0; i < merged.length; i++, p += 2) {
+        const s = Math.max(-1, Math.min(1, merged[i]));
+        view.setInt16(p, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    async function stopGroqRecording() {
+      const durationMs = Math.max(800, Date.now() - listeningStartMs);
+      let audioBlob = null;
+      let ext = 'webm';
+
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        audioBlob = await new Promise((resolve) => {
+          mediaRecorder.onstop = () => {
+            const type = mediaRecorder.mimeType || 'audio/webm';
+            ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+            resolve(new Blob(recordedChunks, { type }));
+          };
+          try { mediaRecorder.stop(); } catch { resolve(null); }
+        });
+      } else if (pcmBuffers.length > 0) {
+        audioBlob = encodeWav(pcmBuffers, recordingSampleRate);
+        ext = 'wav';
+      }
+
+      cleanupAudio();
+
+      if (!audioBlob || audioBlob.size < 400) {
+        studioPhase = 'idle';
+        renderStudio();
+        showToast('Recording was too short');
+        return;
+      }
+
+      studioPhase = 'processing';
+      $('processingLabel').textContent = 'Whisper v3 Turbo transcribing…';
+      renderStudio();
+
+      const t0 = performance.now();
+      const apiKey = state.settings.groqApiKey.trim();
+      const lang = getLangObj(state.settings.languageCode);
+
+      try {
+        const form = new FormData();
+        form.append('file', audioBlob, `recording.${ext}`);
+        form.append('model', state.settings.sttModel);
+        if (lang.whisper) form.append('language', lang.whisper);
+        const dictHint = state.dictionary.filter((d) => d.enabled).map((d) => d.preferred).slice(0, 12).join(', ');
+        if (dictHint) form.append('prompt', dictHint);
+
+        const sttRes = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}` },
+          body: form
+        });
+
+        if (!sttRes.ok) {
+          throw new Error(`Groq STT ${sttRes.status}`);
+        }
+        const sttJson = await sttRes.json();
+        const rawText = String(sttJson.text || '').trim();
+        if (!rawText) {
+          studioPhase = 'idle';
+          renderStudio();
+          showToast('No speech detected');
+          return;
+        }
+
+        // Local cleanup runs for baseline counts & fallback
+        const localRes = processSmartText(rawText, state.settings.activeTone, state.settings, state.dictionary, state.snippets);
+        let finalText = localRes.text;
+        let statusNote = '';
+
+        if (state.settings.llmModel !== 'none') {
+          $('processingLabel').textContent = 'Polishing with Llama…';
+          try {
+            const toneObj = getToneObj(state.settings.activeTone);
+            const dictRules = state.dictionary.filter((d) => d.enabled).map((d) => `"${d.spoken}" -> "${d.preferred}"`).join('; ');
+            const snipRules = state.snippets.filter((s) => s.enabled).map((s) => `"${s.trigger}" -> "${s.expansion}"`).join('; ');
+            const sysPrompt =
+              `You are VaniFlow, a precise dictation editor. ${toneObj.instruction} ` +
+              (state.settings.removeHinglishFillers ? 'Also remove standalone Hinglish pause fillers like "arre" and "matlab". ' : '') +
+              (dictRules ? `Apply spellings: ${dictRules}. ` : '') +
+              (snipRules ? `Expand voice snippets: ${snipRules}. ` : '') +
+              'Output ONLY the polished final text with no quotes or commentary.';
+
+            const llmRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                model: state.settings.llmModel,
+                temperature: 0.1,
+                messages: [
+                  { role: 'system', content: sysPrompt },
+                  { role: 'user', content: rawText }
+                ]
+              })
+            });
+
+            if (llmRes.ok) {
+              const llmJson = await llmRes.json();
+              const polished = llmJson?.choices?.[0]?.message?.content?.trim();
+              if (polished) {
+                finalText = polished.replace(/^["“]|["”]$/g, '').trim();
+              }
+            } else {
+              statusNote = 'Groq LLM busy · used local cleanup';
+            }
+          } catch {
+            statusNote = 'LLM unavailable · used local cleanup';
+          }
+        }
+
+        const totalMs = Math.max(1, Math.round(performance.now() - t0));
+        const words = countWords(finalText);
+        const wpm = Math.max(1, Math.round(words / Math.max(0.05, durationMs / 60000)));
+        const item = {
+          id: `vf-${Date.now()}`,
+          rawText,
+          polishedText: finalText,
+          tone: state.settings.activeTone,
+          engineUsed: 'groq',
+          languageCode: state.settings.languageCode,
+          durationMs,
+          processingMs: totalMs,
+          wordCount: words,
+          wpm,
+          fillersRemoved: localRes.fillersRemoved,
+          timestampMs: Date.now(),
+          source: 'studio',
+          statusNote
+        };
+        commitStudioResult(item);
+      } catch (err) {
+        setErrorStage(
+          'Groq request failed',
+          `${err?.message || 'Network or key error'}. Check your Groq API key in Settings or switch to Local Free.`
+        );
+      }
+    }
+
+    function finalizeLocalResult(raw, durationMs, engineUsed, source, statusNote) {
+      studioPhase = 'processing';
+      $('processingLabel').textContent = 'Polishing your text…';
+      renderStudio();
+
+      setTimeout(() => {
+        const res = processSmartText(raw, state.settings.activeTone, state.settings, state.dictionary, state.snippets);
+        const words = countWords(res.text);
+        const wpm = Math.max(1, Math.round(words / Math.max(0.05, durationMs / 60000)));
+        const item = {
+          id: `vf-${Date.now()}`,
+          rawText: raw,
+          polishedText: res.text,
+          tone: state.settings.activeTone,
+          engineUsed,
+          languageCode: state.settings.languageCode,
+          durationMs,
+          processingMs: res.processingMs,
+          wordCount: words,
+          wpm,
+          fillersRemoved: res.fillersRemoved,
+          timestampMs: Date.now(),
+          source,
+          statusNote: statusNote || ''
+        };
+        commitStudioResult(item);
+      }, 220);
+    }
+
+    function commitStudioResult(item) {
+      studioResult = item;
+      studioResultView = 'polished';
+      studioPhase = 'done';
+      state.history.unshift({
+        id: item.id,
+        rawText: item.rawText,
+        polishedText: item.polishedText,
+        tone: item.tone,
+        engineUsed: item.engineUsed,
+        languageCode: item.languageCode,
+        durationMs: item.durationMs,
+        processingMs: item.processingMs,
+        wordCount: item.wordCount,
+        wpm: item.wpm,
+        fillersRemoved: item.fillersRemoved,
+        timestampMs: item.timestampMs,
+        source: item.source
+      });
+      if (state.history.length > 200) state.history.length = 200;
+      saveState();
+      renderStudio();
+      renderHistory();
+      renderStats();
+      haptic(10);
+
+      if (state.settings.autoCopy && item.polishedText) {
+        copyToClipboard(item.polishedText).then((ok) => {
+          if (ok) showToast('Polished & copied');
+        });
+      }
+    }
+
+    function handleMicClick() {
+      if (studioPhase === 'listening') {
+        if (demoAbort) {
+          demoAbort();
+          demoAbort = null;
+          studioPhase = 'idle';
+          cleanupAudio();
+          renderStudio();
+          return;
+        }
+        haptic(14);
+        if (state.settings.engine === 'groq' && (mediaRecorder || pcmProcessor)) {
+          stopGroqRecording();
+        } else {
+          stopBrowserDictation();
+        }
+      } else if (studioPhase !== 'processing') {
+        startDictation();
+      }
+    }
+
+    function cancelListening() {
+      haptic(10);
+      if (demoAbort) {
+        demoAbort();
+        demoAbort = null;
+      }
+      cleanupAudio();
+      studioPhase = 'idle';
+      renderStudio();
+      showToast('Discarded');
+    }
+
+    /* ============================================================
+       One-Tap Live Demo Simulator
+       ============================================================ */
+    function runLiveDemo() {
+      if (studioPhase === 'listening' || studioPhase === 'processing') return;
+      haptic(10);
+      const script = DEMO_SCRIPTS[demoIndex % DEMO_SCRIPTS.length];
+      demoIndex += 1;
+
+      state.settings.activeTone = script.tone;
+      saveState();
+      renderToneStrip();
+
+      let cancelled = false;
+      demoAbort = () => { cancelled = true; };
+
+      const words = script.text.split(' ');
+      let i = 0;
+      studioPhase = 'listening';
+      $('liveModeLabel').textContent = `Demo · ${script.label}`;
+      updateLiveQuote('', true);
+      renderStudio();
+      startTimer();
+      startWaveLoop('sim');
+
+      const startAt = Date.now();
+      const step = () => {
+        if (cancelled || studioPhase !== 'listening') return;
+        if (i < words.length) {
+          i += 1;
+          const partial = words.slice(0, i).join(' ');
+          updateLiveQuote(partial, false);
+          simulatedEnergy = 0.62 + Math.random() * 0.42;
+          const delay = 115 + Math.random() * 110;
+          setTimeout(step, delay);
+        } else {
+          const elapsed = Math.max(2400, Date.now() - startAt);
+          demoAbort = null;
+          stopWaveLoop();
+          stopTimer();
+          finalizeLocalResult(script.text, elapsed, 'local', 'demo', `Live demo · ${script.label}`);
+        }
+      };
+      setTimeout(step, 260);
+    }
+
+    /* ============================================================
+       Tab Navigation
+       ============================================================ */
+    function switchTab(tab) {
+      if (tab === activeTab) return;
+      haptic(6);
+      activeTab = tab;
+      document.querySelectorAll('.dock-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      $(`view-${tab}`).classList.add('active');
+      const scroller = $('mainScroll');
+      scroller.classList.toggle('studio-view-active', tab === 'studio');
+      scroller.scrollTop = 0;
+      if (tab === 'history') renderHistory();
+      if (tab === 'library') renderLibrary();
+      if (tab === 'settings') renderStats();
+    }
+
+    /* ============================================================
+       History View Rendering & Actions
+       ============================================================ */
+    function renderHistoryFilterStrip() {
+      const strip = $('historyFilterStrip');
+      strip.innerHTML = '';
+      const opts = [{ id: 'all', label: 'All' }, ...TONES];
+      for (const opt of opts) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tone-pill' + (historyFilter === opt.id ? ' active' : '');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+          historyFilter = opt.id;
+          renderHistoryFilterStrip();
+          renderHistory();
+        });
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderHistory() {
+      const q = ($('historySearch').value || '').trim().toLowerCase();
+      const filtered = state.history.filter((item) => {
+        if (historyFilter !== 'all' && item.tone !== historyFilter) return false;
+        if (q && !item.polishedText.toLowerCase().includes(q) && !item.rawText.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $('historyCountLabel').textContent = `${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+
+      const list = $('historyList');
+      list.innerHTML = '';
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:0.45"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <h3>No dictations yet</h3>
+            <p>Tap Speak or Try demo in Studio to see your history here.</p>
+          </div>`;
+        return;
+      }
+
+      for (const item of filtered) {
+        const showRaw = historyRawIds.has(item.id);
+        const card = document.createElement('article');
+        card.className = 'glass-card';
+
+        const toneLabel = getToneObj(item.tone).label;
+        const engineTag = item.engineUsed === 'groq' ? 'Groq' : 'Local';
+        const bodyHtml = showRaw
+          ? buildRawDiffHtml(item.rawText, state.settings)
+          : escapeHtml(item.polishedText);
+
+        card.innerHTML = `
+          <div class="history-card-head">
+            <div class="history-badges">
+              <span class="tone-tag">${escapeHtml(toneLabel)}</span>
+              <span>${escapeHtml(formatRelTime(item.timestampMs))}</span>
+              <span>· ${engineTag}</span>
+            </div>
+            <div class="segmented-mini">
+              <button type="button" data-act="pol" class="${!showRaw ? 'active' : ''}">Polished</button>
+              <button type="button" data-act="raw" class="${showRaw ? 'active' : ''}">Raw</button>
+            </div>
+          </div>
+          <p class="history-text">${bodyHtml}</p>
+          <div class="history-foot">
+            <span class="telemetry">${item.processingMs} ms · ${item.wpm} WPM · ${item.fillersRemoved} cut</span>
+            <div class="history-actions">
+              <button type="button" class="link-chip" data-act="copy">Copy</button>
+              <button type="button" class="link-chip" data-act="share">Share</button>
+              <button type="button" class="link-chip danger" data-act="del" aria-label="Delete item">Delete</button>
+            </div>
+          </div>`;
+
+        card.querySelector('[data-act="pol"]').addEventListener('click', () => {
+          historyRawIds.delete(item.id);
+          renderHistory();
+        });
+        card.querySelector('[data-act="raw"]').addEventListener('click', () => {
+          historyRawIds.add(item.id);
+          renderHistory();
+        });
+        card.querySelector('[data-act="copy"]').addEventListener('click', async () => {
+          const ok = await copyToClipboard(showRaw ? item.rawText : item.polishedText);
+          showToast(ok ? 'Copied' : 'Copy failed');
+        });
+        card.querySelector('[data-act="share"]').addEventListener('click', () => {
+          shareText(item.polishedText);
+        });
+        card.querySelector('[data-act="del"]').addEventListener('click', () => {
+          state.history = state.history.filter((h) => h.id !== item.id);
+          saveState();
+          renderHistory();
+          renderStats();
+          showToast('Deleted');
+        });
+        list.appendChild(card);
+      }
+    }
+
+    function exportCsv() {
+      if (state.history.length === 0) {
+        showToast('Nothing to export');
+        return;
+      }
+      const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['timestamp', 'tone', 'engine', 'language', 'wpm', 'processing_ms', 'fillers_removed', 'raw', 'polished'];
+      const rows = state.history.map((h) => [
+        new Date(h.timestampMs).toISOString(),
+        h.tone,
+        h.engineUsed,
+        h.languageCode,
+        h.wpm,
+        h.processingMs,
+        h.fillersRemoved,
+        h.rawText,
+        h.polishedText
+      ].map(csvCell).join(','));
+      const blob = new Blob([[header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
+      downloadBlob(blob, `vaniflow-history-${new Date().toISOString().slice(0, 10)}.csv`);
+      showToast('CSV exported');
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ============================================================
+       Library View (Dictionary & Snippets CRUD)
+       ============================================================ */
+    function renderLibrary() {
+      const isDict = libTab === 'dictionary';
+      $('tabLibDict').classList.toggle('active', isDict);
+      $('tabLibDict').setAttribute('aria-selected', String(isDict));
+      $('tabLibSnip').classList.toggle('active', !isDict);
+      $('tabLibSnip').setAttribute('aria-selected', String(!isDict));
+
+      const items = isDict ? state.dictionary : state.snippets;
+      const list = $('libraryList');
+      list.innerHTML = '';
+
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <h3>No ${isDict ? 'dictionary rules' : 'snippets'} yet</h3>
+            <p>Tap + Add to teach VaniFlow your favorite words or shortcuts.</p>
+          </div>`;
+        return;
+      }
+
+      for (const item of items) {
+        const keyText = isDict ? item.spoken : item.trigger;
+        const valText = isDict ? item.preferred : item.expansion;
+        const card = document.createElement('div');
+        card.className = 'glass-card lib-item' + (item.enabled ? '' : ' disabled');
+        card.innerHTML = `
+          <div class="lib-item-main lib-main-wrap">
+            <div class="lib-key">${escapeHtml(keyText)} →</div>
+            <div class="lib-val">${escapeHtml(valText)}</div>
+          </div>
+          <div class="lib-controls">
+            <button type="button" class="mini-icon-btn" data-act="edit" aria-label="Edit">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            </button>
+            <button type="button" class="mini-icon-btn" data-act="del" aria-label="Delete" style="color: var(--danger);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            </button>
+            <label class="switch" aria-label="Toggle rule">
+              <input type="checkbox" ${item.enabled ? 'checked' : ''} />
+              <span class="switch-track"></span>
+            </label>
+          </div>`;
+
+        card.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+          item.enabled = e.target.checked;
+          saveState();
+          renderLibrary();
+        });
+        card.querySelector('[data-act="edit"]').addEventListener('click', () => openLibModal(item));
+        card.querySelector('[data-act="del"]').addEventListener('click', () => {
+          if (isDict) state.dictionary = state.dictionary.filter((x) => x.id !== item.id);
+          else state.snippets = state.snippets.filter((x) => x.id !== item.id);
+          saveState();
+          renderLibrary();
+          showToast('Removed');
+        });
+        list.appendChild(card);
+      }
+    }
+
+    function openLibModal(existing = null) {
+      const isDict = libTab === 'dictionary';
+      editingLibId = existing ? existing.id : null;
+      $('libModalTitle').textContent = existing
+        ? (isDict ? 'Edit Dictionary Entry' : 'Edit Voice Snippet')
+        : (isDict ? 'Add Dictionary Entry' : 'Add Voice Snippet');
+      $('libKeyLabel').textContent = isDict ? 'Spoken phrase' : 'Voice trigger';
+      $('libValLabel').textContent = isDict ? 'Preferred spelling' : 'Expanded text';
+      $('libKeyInput').placeholder = isDict ? 'e.g. vani flow' : 'e.g. my email';
+      $('libValInput').placeholder = isDict ? 'e.g. VaniFlow' : 'e.g. name@example.com';
+      $('libKeyInput').value = existing ? (isDict ? existing.spoken : existing.trigger) : '';
+      $('libValInput').value = existing ? (isDict ? existing.preferred : existing.expansion) : '';
+      openModal('libModal');
+      setTimeout(() => $('libKeyInput').focus(), 100);
+    }
+
+    /* ============================================================
+       Settings & Live Stats
+       ============================================================ */
+    function renderStats() {
+      const items = state.history;
+      const totalWords = items.reduce((s, x) => s + (x.wordCount || countWords(x.polishedText)), 0);
+      const totalFillers = items.reduce((s, x) => s + (x.fillersRemoved || 0), 0);
+      const totalDurMin = items.reduce((s, x) => s + (x.durationMs || 0), 0) / 60000;
+      const avgWpm = totalDurMin > 0.05 ? Math.round(totalWords / totalDurMin) : 0;
+      const savedMin = Math.max(0, (totalWords / BASELINE_TYPING_WPM) - totalDurMin);
+
+      $('statWords').textContent = totalWords.toLocaleString();
+      $('statWpm').textContent = String(avgWpm);
+      $('statSaved').textContent = savedMin >= 60
+        ? `${(savedMin / 60).toFixed(1)}h`
+        : `${savedMin >= 1 ? savedMin.toFixed(1) : Math.round(savedMin * 60)}${savedMin >= 1 ? 'm' : 's'}`;
+      $('statFillers').textContent = totalFillers.toLocaleString();
+    }
+
+    function syncSettingsUi() {
+      const s = state.settings;
+      $('cardEngineLocal').classList.toggle('active', s.engine === 'local');
+      $('cardEngineGroq').classList.toggle('active', s.engine === 'groq');
+      $('groqConfigWrap').classList.toggle('hidden', s.engine !== 'groq');
+      $('groqKeyInput').value = s.groqApiKey || '';
+      $('groqSttSelect').value = s.sttModel;
+      $('groqLlmSelect').value = s.llmModel;
+      $('langSelect').value = s.languageCode;
+      $('chkFillers').checked = !!s.removeFillers;
+      $('chkHinglish').checked = !!s.removeHinglishFillers;
+      $('chkCorrections').checked = !!s.resolveSelfCorrections;
+      $('chkPunct').checked = !!s.spokenPunctuation;
+      $('chkCaps').checked = !!s.autoCapitalize;
+      $('chkAutoCopy').checked = !!s.autoCopy;
+      $('chkHaptics').checked = !!s.haptics;
+      renderTopbar();
+      renderStats();
+    }
+
+    function populateLanguages() {
+      const select = $('langSelect');
+      const modalList = $('langModalList');
+      select.innerHTML = '';
+      modalList.innerHTML = '';
+      for (const lang of LANGUAGES) {
+        const opt = document.createElement('option');
+        opt.value = lang.code;
+        opt.textContent = lang.label;
+        select.appendChild(opt);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-option' + (state.settings.languageCode === lang.code ? ' active' : '');
+        btn.innerHTML = `<span>${escapeHtml(lang.label)}</span><span class="lang-code">${escapeHtml(lang.short)}</span>`;
+        btn.addEventListener('click', () => {
+          state.settings.languageCode = lang.code;
+          saveState();
+          syncSettingsUi();
+          populateLanguages();
+          closeModal('langModal');
+          showToast(`Language: ${lang.label}`);
+        });
+        modalList.appendChild(btn);
+      }
+      select.value = state.settings.languageCode;
+    }
+
+    async function testGroqKey() {
+      const key = $('groqKeyInput').value.trim();
+      if (!key) {
+        showToast('Enter a Groq key first');
+        return;
+      }
+      const btn = $('btnTestGroq');
+      btn.textContent = 'Checking…';
+      btn.disabled = true;
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/models', {
+          headers: { Authorization: `Bearer ${key}` }
+        });
+        if (res.ok) {
+          showToast('Groq key verified!');
+        } else {
+          showToast(`Key check failed (${res.status})`);
+        }
+      } catch {
+        showToast('Network error verifying key');
+      } finally {
+        btn.textContent = 'Test Key';
+        btn.disabled = false;
+      }
+    }
+
+    /* ============================================================
+       Modals & Confirm Dialog
+       ============================================================ */
+    function openModal(id) {
+      $(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      $(id).classList.remove('open');
+    }
+
+    function openConfirm(title, desc, onConfirm) {
+      $('confirmTitle').textContent = title;
+      $('confirmDesc').textContent = desc;
+      confirmCallback = onConfirm;
+      openModal('confirmModal');
+    }
+
+    /* ============================================================
+       Wire Events
+       ============================================================ */
+    function bindEvents() {
+      // Dock tabs
+      document.querySelectorAll('.dock-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Top bar controls
+      $('btnEngineChip').addEventListener('click', () => {
+        switchTab('settings');
+        setTimeout(() => $('cardEngineLocal').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+      });
+      $('btnLangChip').addEventListener('click', () => {
+        populateLanguages();
+        openModal('langModal');
+      });
+      $('btnThemeToggle').addEventListener('click', () => {
+        haptic(8);
+        applyTheme(state.settings.theme === 'night' ? 'sky' : 'night');
+        saveState();
+      });
+
+      // Studio stage actions
+      $('btnMic').addEventListener('click', handleMicClick);
+      $('btnTryDemo').addEventListener('click', runLiveDemo);
+      $('btnReplayDemo').addEventListener('click', runLiveDemo);
+      $('btnErrorDemo').addEventListener('click', runLiveDemo);
+      $('btnErrorDismiss').addEventListener('click', () => {
+        studioPhase = 'idle';
+        renderStudio();
+      });
+      $('btnIdlePaste').addEventListener('click', () => {
+        $('pasteTextarea').value = '';
+        openModal('pasteModal');
+        setTimeout(() => $('pasteTextarea').focus(), 100);
+      });
+      $('btnEditResult').addEventListener('click', () => {
+        if (!studioResult) return;
+        $('pasteTextarea').value = studioResult.rawText;
+        openModal('pasteModal');
+        setTimeout(() => $('pasteTextarea').focus(), 100);
+      });
+      $('btnClearResult').addEventListener('click', () => {
+        studioResult = null;
+        studioPhase = 'idle';
+        renderStudio();
+      });
+      $('btnViewPolished').addEventListener('click', () => {
+        studioResultView = 'polished';
+        renderStudio();
+      });
+      $('btnViewRaw').addEventListener('click', () => {
+        studioResultView = 'raw';
+        renderStudio();
+      });
+
+      // 3-circle secondary actions
+      $('btnLeftAction').addEventListener('click', async () => {
+        if (studioPhase === 'done' && studioResult) {
+          const content = studioResultView === 'raw' ? studioResult.rawText : studioResult.polishedText;
+          const ok = await copyToClipboard(content);
+          if (ok) {
+            haptic(10);
+            $('btnLeftAction').classList.add('success');
+            $('iconLeftAction').innerHTML = ICONS.check;
+            showToast('Copied to clipboard');
+            setTimeout(() => {
+              if (studioPhase === 'done') renderStudio();
+            }, 1100);
+          }
+        } else if (studioPhase === 'listening') {
+          cancelListening();
+        } else {
+          $('pasteTextarea').value = '';
+          openModal('pasteModal');
+          setTimeout(() => $('pasteTextarea').focus(), 100);
+        }
+      });
+
+      $('btnRightAction').addEventListener('click', () => {
+        if (studioPhase === 'done' && studioResult) {
+          shareText(studioResult.polishedText);
+        } else if (studioPhase === 'idle' || studioPhase === 'error') {
+          runLiveDemo();
+        }
+      });
+
+      // Paste form
+      $('pasteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = $('pasteTextarea').value.trim();
+        closeModal('pasteModal');
+        if (!raw) return;
+        const estDuration = Math.max(1500, Math.round((countWords(raw) / 140) * 60000));
+        finalizeLocalResult(raw, estDuration, 'local', 'typed', 'Polished from text');
+      });
+
+      // History controls
+      $('historySearch').addEventListener('input', renderHistory);
+      $('btnExportCsv').addEventListener('click', exportCsv);
+      $('btnClearHistory').addEventListener('click', () => {
+        if (state.history.length === 0) return;
+        openConfirm('Clear all history?', 'This removes saved dictations from this browser permanently.', () => {
+          state.history = [];
+          saveState();
+          renderHistory();
+          renderStats();
+          showToast('History cleared');
+        });
+      });
+
+      // Library controls
+      $('tabLibDict').addEventListener('click', () => {
+        libTab = 'dictionary';
+        renderLibrary();
+      });
+      $('tabLibSnip').addEventListener('click', () => {
+        libTab = 'snippets';
+        renderLibrary();
+      });
+      $('btnAddLibItem').addEventListener('click', () => openLibModal(null));
+      $('libForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const k = $('libKeyInput').value.trim();
+        const v = $('libValInput').value.trim();
+        if (!k || !v) return;
+        if (libTab === 'dictionary') {
+          if (editingLibId) {
+            const idx = state.dictionary.findIndex((x) => x.id === editingLibId);
+            if (idx !== -1) state.dictionary[idx] = { ...state.dictionary[idx], spoken: k, preferred: v };
+          } else {
+            state.dictionary.unshift({ id: `d-${Date.now()}`, spoken: k, preferred: v, enabled: true });
+          }
+        } else {
+          if (editingLibId) {
+            const idx = state.snippets.findIndex((x) => x.id === editingLibId);
+            if (idx !== -1) state.snippets[idx] = { ...state.snippets[idx], trigger: k, expansion: v };
+          } else {
+            state.snippets.unshift({ id: `s-${Date.now()}`, trigger: k, expansion: v, enabled: true });
+          }
+        }
+        saveState();
+        closeModal('libModal');
+        renderLibrary();
+        showToast(editingLibId ? 'Updated' : 'Saved');
+      });
+
+      // Settings controls
+      $('btnThemeSky').addEventListener('click', () => { applyTheme('sky'); saveState(); });
+      $('btnThemeNight').addEventListener('click', () => { applyTheme('night'); saveState(); });
+      $('cardEngineLocal').addEventListener('click', () => {
+        state.settings.engine = 'local';
+        saveState();
+        syncSettingsUi();
+      });
+      $('cardEngineGroq').addEventListener('click', () => {
+        state.settings.engine = 'groq';
+        saveState();
+        syncSettingsUi();
+      });
+      $('groqKeyInput').addEventListener('input', (e) => {
+        state.settings.groqApiKey = e.target.value.trim();
+        saveState();
+      });
+      $('btnToggleKey').addEventListener('click', () => {
+        const inp = $('groqKeyInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      $('groqSttSelect').addEventListener('change', (e) => {
+        state.settings.sttModel = e.target.value;
+        saveState();
+      });
+      $('groqLlmSelect').addEventListener('change', (e) => {
+        state.settings.llmModel = e.target.value;
+        saveState();
+      });
+      $('btnTestGroq').addEventListener('click', testGroqKey);
+      $('langSelect').addEventListener('change', (e) => {
+        state.settings.languageCode = e.target.value;
+        saveState();
+        renderTopbar();
+      });
+
+      const toggleMap = [
+        ['chkFillers', 'removeFillers'],
+        ['chkHinglish', 'removeHinglishFillers'],
+        ['chkCorrections', 'resolveSelfCorrections'],
+        ['chkPunct', 'spokenPunctuation'],
+        ['chkCaps', 'autoCapitalize'],
+        ['chkAutoCopy', 'autoCopy'],
+        ['chkHaptics', 'haptics']
+      ];
+      for (const [id, key] of toggleMap) {
+        $(id).addEventListener('change', (e) => {
+          state.settings[key] = e.target.checked;
+          saveState();
+        });
+      }
+
+      // Backup / Import / Reset
+      $('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        downloadBlob(blob, `vaniflow-backup-${new Date().toISOString().slice(0, 10)}.json`);
+        showToast('Backup downloaded');
+      });
+      $('btnImportJson').addEventListener('click', () => $('importFileInput').click());
+      $('importFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          state = {
+            settings: { ...defaultSettings(), ...(parsed.settings || {}) },
+            dictionary: Array.isArray(parsed.dictionary) ? parsed.dictionary : state.dictionary,
+            snippets: Array.isArray(parsed.snippets) ? parsed.snippets : state.snippets,
+            history: Array.isArray(parsed.history) ? parsed.history : state.history
+          };
+          saveState();
+          applyTheme(state.settings.theme);
+          renderToneStrip();
+          syncSettingsUi();
+          renderHistory();
+          renderLibrary();
+          showToast('Backup restored');
+        } catch {
+          showToast('Could not import JSON file');
+        } finally {
+          e.target.value = '';
+        }
+      });
+      $('btnResetAll').addEventListener('click', () => {
+        openConfirm('Reset VaniFlow?', 'All local history, dictionary entries, snippets, and saved API keys will reset to defaults.', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch {}
+          state = defaultState();
+          studioResult = null;
+          studioPhase = 'idle';
+          applyTheme(state.settings.theme);
+          renderToneStrip();
+          syncSettingsUi();
+          renderStudio();
+          renderHistory();
+          renderLibrary();
+          showToast('Reset complete');
+        });
+      });
+
+      // Modal close & confirm handlers
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+      $('btnConfirmOk').addEventListener('click', () => {
+        closeModal('confirmModal');
+        if (typeof confirmCallback === 'function') {
+          const fn = confirmCallback;
+          confirmCallback = null;
+          fn();
+        }
+      });
+
+      // PWA install prompt
+      const triggerInstall = async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('VaniFlow installed!');
+        }
+        deferredInstallPrompt = null;
+        $('installBanner').classList.remove('show');
+        $('btnSettingsInstall').classList.add('hidden');
+      };
+      $('btnBannerInstall').addEventListener('click', triggerInstall);
+      $('btnSettingsInstall').addEventListener('click', triggerInstall);
+      $('btnBannerDismiss').addEventListener('click', () => {
+        $('installBanner').classList.remove('show');
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        $('installBanner').classList.add('show');
+        $('btnSettingsInstall').classList.remove('hidden');
+      });
+
+      // Keyboard shortcuts: Escape closes modals, Space toggles mic on Studio
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (['input', 'textarea', 'select'].includes(tag)) return;
+        if (e.code === 'Space' && activeTab === 'studio' && !document.querySelector('.modal-backdrop.open')) {
+          e.preventDefault();
+          handleMicClick();
+        }
+      });
+    }
+
+    /* ============================================================
+       Service Worker Registration (Safe for http:/https: only)
+       ============================================================ */
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:') && location.origin !== 'null') {
+        window.addEventListener('load', () => {
+          try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {}
+        });
+      }
+    }
+
+    /* ============================================================
+       Boot
+       ============================================================ */
+    function init() {
+      applyTheme(state.settings.theme);
+      populateLanguages();
+      renderTopbar();
+      renderToneStrip();
+      renderHistoryFilterStrip();
+      renderHistory();
+      renderLibrary();
+      syncSettingsUi();
+      renderStudio();
+      bindEvents();
+      registerServiceWorker();
+
+      // Support manifest shortcuts (?action=dictate | ?action=demo)
+      try {
+        const params = new URLSearchParams(location.search);
+        const action = params.get('action');
+        if (action === 'demo') setTimeout(runLiveDemo, 320);
+        else if (action === 'dictate') setTimeout(() => $('btnMic').focus(), 220);
+      } catch {}
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

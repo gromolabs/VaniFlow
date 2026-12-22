@@ -4,7 +4,7 @@ A completely free, minimal, cute **sky-blue & frosted-white glassmorphism** voic
 
 ## Download for Android (v2.0.0)
 
-**[⬇ Download `VaniFlow-v2.0.0.apk` (9.4 MB, Android 8.0+)](https://github.com/gromolabs/VaniFlow/releases/download/v2.0.0/VaniFlow-v2.0.0.apk)**
+**[⬇ Download `VaniFlow-v2.0.0.apk` (9.4 MB, Android 8.0+)](https://github.com/gromolabs/VaniFlow/raw/main/VaniFlow-v2.0.0.apk)**
 
 *(Universal APK, APK Signature Scheme v2 verified. On your phone, tap the downloaded file and allow "Install unknown apps" if Android asks.)*
 

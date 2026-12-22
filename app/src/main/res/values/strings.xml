@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">VaniFlow</string>
+    <string name="ime_name">VaniFlow Voice</string>
+    <string name="ime_subtype_en">English (Flow)</string>
+    <string name="ime_subtype_hi">Hindi / Hinglish</string>
+    <string name="ime_subtype_auto">Auto Detect</string>
+    <string name="notification_channel_name">VaniFlow Floating Mic</string>
+    <string name="notification_channel_desc">Keeps the floating dictation bubble active over other apps.</string>
+    <string name="bubble_notif_title">VaniFlow Mic Ready</string>
+    <string name="bubble_notif_text">Tap the floating bubble anywhere to dictate and polish text.</string>
+    <string name="accessibility_service_label">VaniFlow Auto-Paste &amp; Bubble</string>
+    <string name="accessibility_service_desc">Detects when you tap a text box so the sky-blue VaniFlow bubble appears automatically, switches tone per app, and pastes your polished voice text directly into any app without replacing your keyboard. Never reads password fields or collects data.</string>
+</resources>

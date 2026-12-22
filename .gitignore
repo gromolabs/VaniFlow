@@ -1,0 +1,17 @@
+# Built files
+.gradle/
+**/build/
+local.properties
+
+# Signing / local secrets
+*.keystore
+*.jks
+vaniflow_secrets.xml
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Release artifact (uploaded to GitHub Releases)
+*.apk
